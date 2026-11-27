@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requisitos Não Funcionais Aplicados a Banco de Dados — David Ritter Bossa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #111827;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card-hover: rgba(30, 41, 59, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-highlight: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #c084fc;
+      --code-bg: #060911;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background effects */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.09), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(129, 140, 248, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.03), transparent 60%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+    }
+
+    /* Presentation Layout */
+    .deck-container {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      height: 58px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .action-btn {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      color: var(--text-primary);
+      border-color: var(--border-highlight);
+    }
+
+    .action-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .kbd-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-muted);
+    }
+
+    /* Slides Viewport */
+    .slides-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2.2rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px) scale(0.99);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.36s;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.prev {
+      transform: translateX(-36px) scale(0.99);
+    }
+
+    /* Slide Header Standard */
+    .slide-header {
+      margin-bottom: 1.8rem;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-title {
+      font-size: clamp(2rem, 3.1vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+      color: var(--text-secondary);
+      margin-top: 0.45rem;
+      font-weight: 400;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-accent-top {
+      border-top: 3px solid var(--accent-cyan);
+    }
+    .card-accent-emerald {
+      border-top: 3px solid var(--accent-emerald);
+    }
+    .card-accent-amber {
+      border-top: 3px solid var(--accent-amber);
+    }
+    .card-accent-rose {
+      border-top: 3px solid var(--accent-rose);
+    }
+    .card-accent-purple {
+      border-top: 3px solid var(--accent-purple);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Badges & Inline Code */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-cyan {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-rose {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .badge-purple {
+      background: rgba(192, 132, 252, 0.14);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #7dd3fc;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    /* Tables */
+    .data-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: rgba(15, 23, 42, 0.9);
+      padding: 1.05rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.data-table td {
+      padding: 1.15rem 1.5rem;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      line-height: 1.45;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    /* SQL Code Blocks */
+    .sql-block {
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .sql-header {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.6rem 1.1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .sql-pre {
+      padding: 1.25rem 1.4rem;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* SQL Syntax Highlighting */
+    .kw { color: #38bdf8; font-weight: 700; }     /* Keywords: SELECT, FROM, WHERE */
+    .fn { color: #c084fc; font-weight: 600; }     /* Functions / Types */
+    .str { color: #fde047; }                      /* Strings */
+    .num { color: #34d399; font-weight: 600; }    /* Numbers & Params */
+    .ident { color: #f8fafc; }                    /* Table / column identifiers */
+    .cm { color: #64748b; font-style: italic; }   /* Comments */
+    .op { color: #94a3b8; }                       /* Operators */
+    .bad-hl {
+      background: rgba(244, 63, 94, 0.22);
+      border-bottom: 2px wavy #f43f5e;
+      padding: 0 0.2rem;
+      border-radius: 4px;
+    }
+    .good-hl {
+      background: rgba(16, 185, 129, 0.2);
+      border-bottom: 2px solid #10b981;
+      padding: 0 0.2rem;
+      border-radius: 4px;
+    }
+
+    /* Slide 1 Cover Specifics */
+    .cover-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1100px;
+    }
+
+    .cover-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-title {
+      font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 850px;
+      margin-bottom: 2.8rem;
+      font-weight: 400;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+    }
+
+    .meta-item strong {
+      color: var(--text-primary);
+    }
+
+    /* Bullet lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .bullet-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-panel {
+      position: fixed;
+      right: 2rem;
+      bottom: 4.5rem;
+      width: min(540px, 90vw);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(16px);
+      z-index: 40;
+      transform: translateY(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .notes-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .notes-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .notes-time {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .notes-body {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .notes-body ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .notes-body strong {
+      color: var(--text-primary);
+    }
+
+    /* Bottom Navigation & Progress */
+    .bottom-bar {
+      height: 56px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9, 13, 22, 0.85);
+      border-top: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 10;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+      width: 8.33%;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .footer-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 72px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Trade-off bars */
+    .tradeoff-row {
+      display: grid;
+      grid-template-columns: 260px 1fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+    }
+
+    .tradeoff-decision {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tradeoff-box {
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tradeoff-gain {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #a7f3d0;
+    }
+
+    .tradeoff-cost {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fecdd3;
+    }
+
+    /* Quote Slide 12 */
+    .quote-box {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+      max-width: 1100px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .quote-text {
+      font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .hl-cyan { color: var(--accent-cyan); }
+    .hl-emerald { color: var(--accent-emerald); }
+    .hl-amber { color: var(--accent-amber); }
+    .hl-rose { color: var(--accent-rose); }
+
+    @media (max-width: 1100px) {
+      .slide { padding: 1.5rem 2rem; overflow-y: auto; }
+      .grid-5, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .tradeoff-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="deck-container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Curso Técnico em Inteligência Artificial • Banco de Dados</span>
+      </div>
+      <div class="top-actions">
+        <button class="action-btn" id="notesToggleBtn" title="Atalho: Tecla N">
+          <span>🎙️ Notas do Apresentador</span>
+          <span class="kbd-badge">N</span>
+        </button>
+        <button class="action-btn" id="fullscreenBtn" title="Atalho: Tecla F">
+          <span>⛶ Tela Cheia</span>
+          <span class="kbd-badge">F</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slides Viewport -->
+    <main class="slides-viewport">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide active" data-slide="1">
+        <div class="cover-wrapper">
+          <div class="cover-tag">
+            <span>🗄️ ENGENHARIA &amp; ARQUITETURA DE DADOS</span>
+          </div>
+          <h1 class="cover-title">
+            Requisitos Não Funcionais Aplicados a Banco de Dados
+          </h1>
+          <p class="cover-subtitle">
+            Como <strong class="hl-cyan">desempenho</strong>, <strong class="hl-emerald">segurança</strong> e <strong class="hl-amber">confiabilidade</strong> moldam a estrutura dos dados na prática.
+          </p>
+          <div class="cover-meta">
+            <div class="meta-item">
+              <span>👨‍💻</span>
+              <span>Apresentador: <strong>David, Felipe e Marcelo</strong></span>
+            </div>
+            <div class="meta-item">
+              <span>🎓</span>
+              <span><strong>Curso Técnico em Inteligência Artificial</strong></span>
+            </div>
+            <div class="meta-item">
+              <span>💽</span>
+              <span>Disciplina: <strong>Banco de Dados</strong></span>
+            </div>
+            <div class="meta-item">
+              <span>⏱️</span>
+              <span>Duração: <strong>20 min</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: O QUE SÃO RNFs? -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <span class="slide-kicker">Conceito Fundamental</span>
+          <h2 class="slide-title">O que são Requisitos Não Funcionais (RNFs)?</h2>
+          <p class="slide-subtitle">Definem <strong>COMO</strong> o sistema opera: qualidades, desempenho, segurança e limites operacionais.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="card card-accent-top">
+            <div class="card-icon">⚙️</div>
+            <h3 class="card-title">Essência dos RNFs</h3>
+            <ul class="clean-list" style="margin-top: 0.75rem;">
+              <li>
+                <span class="bullet-icon badge-cyan">1</span>
+                <span>Não criam uma tela nova, mas determinam a <strong>qualidade</strong> e a <strong>estabilidade</strong> do sistema.</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-cyan">2</span>
+                <span>Impõem <strong>limites mensuráveis</strong> de tempo de resposta, proteção e tolerância a falhas.</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-cyan">3</span>
+                <span>Quando ignorados, o sistema funciona nos testes, mas <strong>cai em produção</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card card-accent-amber">
+            <div class="card-icon" style="background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3);">🏎️</div>
+            <h3 class="card-title">Analogia Visual do Carro</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.85rem;">
+              <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1rem 1.2rem; border-radius: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <strong style="color: var(--accent-cyan); font-size: 1.05rem;">Requisito Funcional (RF) — O QUÊ faz</strong>
+                  <span class="badge badge-cyan">Ação</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 1rem;">Acelerar, frear, virar o volante e transportar passageiros do ponto A ao B.</p>
+              </div>
+
+              <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); padding: 1rem 1.2rem; border-radius: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <strong style="color: var(--accent-emerald); font-size: 1.05rem;">Requisito Não Funcional (RNF) — COMO opera</strong>
+                  <span class="badge badge-emerald">Qualidade</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 1rem;">Consumo de <strong>14 km/l</strong>, <strong>5 estrelas</strong> no teste de colisão (Latin NCAP) e freio ABS em piso molhado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: RF vs RNF NO BANCO DE DADOS -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <span class="slide-kicker">Modelagem vs. Operação</span>
+          <h2 class="slide-title">RF vs. RNF no Banco de Dados</h2>
+          <p class="slide-subtitle">Como cada tipo de requisito transforma diretamente a estrutura do banco.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- RF Column -->
+          <div class="card card-accent-top" style="padding: 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem;">
+              <span class="badge badge-cyan" style="font-size: 0.95rem;">RF • O QUÊ EXISTE</span>
+              <span style="font-size: 1.5rem;">🦴</span>
+            </div>
+            <h3 class="card-title" style="font-size: 1.5rem; margin-bottom: 0.4rem;">O Esqueleto dos Dados</h3>
+            <p class="card-text" style="margin-bottom: 1.3rem;">Define quais entidades, tabelas, colunas e relacionamentos atendem à regra de negócio.</p>
+
+            <ul class="clean-list">
+              <li>
+                <span class="bullet-icon badge-cyan">✓</span>
+                <span>Tabela <code class="inline">clientes</code> com <code class="inline">nome</code>, <code class="inline">cpf</code> e <code class="inline">email</code>.</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-cyan">✓</span>
+                <span>Tabela <code class="inline">pedidos</code> vinculada ao cliente.</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-cyan">✓</span>
+                <span>Capacidade de cadastrar, listar e atualizar vendas.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- RNF Column -->
+          <div class="card card-accent-emerald" style="padding: 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem;">
+              <span class="badge badge-emerald" style="font-size: 0.95rem;">RNF • COMO SOBREVIVE</span>
+              <span style="font-size: 1.5rem;">🛡️</span>
+            </div>
+            <h3 class="card-title" style="font-size: 1.5rem; margin-bottom: 0.4rem;">Sobrevivência em Produção</h3>
+            <p class="card-text" style="margin-bottom: 1.3rem;">Define a blindagem física e lógica para suportar volume, ataques e falhas reais.</p>
+
+            <ul class="clean-list">
+              <li>
+                <span class="bullet-icon badge-emerald">⚡</span>
+                <span><strong>Índices (<code class="inline">INDEX</code>)</strong> para buscas em milissegundos.</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-emerald">🔒</span>
+                <span><strong>Criptografia e Hash</strong> em colunas sensíveis (<code class="inline">senha_hash</code>).</span>
+              </li>
+              <li>
+                <span class="bullet-icon badge-emerald">💾</span>
+                <span><strong>Rotinas de Backup</strong>, replicação e controle de <strong>Permissões (<code class="inline">GRANT</code>)</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PRINCIPAIS CATEGORIAS DE RNFs -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <span class="slide-kicker">Classificação Técnica</span>
+          <h2 class="slide-title">Principais Categorias de RNFs em SGBDs</h2>
+          <p class="slide-subtitle">As 5 dimensões que todo administrador e desenvolvedor de banco precisa dominar.</p>
+        </div>
+
+        <div class="grid-5">
+          <div class="card card-accent-top">
+            <div class="card-icon">⚡</div>
+            <h3 class="card-title">Desempenho</h3>
+            <p class="card-text">Tempo de resposta de queries (<code class="inline">ms</code>), vazão (<code class="inline">TPS</code>) e uso eficiente de CPU/RAM.</p>
+          </div>
+
+          <div class="card card-accent-rose">
+            <div class="card-icon" style="background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.3);">🔐</div>
+            <h3 class="card-title">Segurança</h3>
+            <p class="card-text">Controle de acesso, proteção contra SQL Injection, hash de senhas, SSL e LGPD.</p>
+          </div>
+
+          <div class="card card-accent-emerald">
+            <div class="card-icon" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3);">🌐</div>
+            <h3 class="card-title">Disponibilidade</h3>
+            <p class="card-text">Percentual de tempo no ar (SLA <code class="inline">99,9%</code>), failover automático e redundância.</p>
+          </div>
+
+          <div class="card card-accent-amber">
+            <div class="card-icon" style="background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3);">💎</div>
+            <h3 class="card-title">Confiabilidade</h3>
+            <p class="card-text">Consistência transacional (<code class="inline">ACID</code>), integridade referencial e recuperação de desastres.</p>
+          </div>
+
+          <div class="card card-accent-purple">
+            <div class="card-icon" style="background: rgba(192, 132, 252, 0.12); border-color: rgba(192, 132, 252, 0.3);">🧩</div>
+            <h3 class="card-title">Portabilidade</h3>
+            <p class="card-text">Padrão ANSI SQL, compatibilidade de SGBD (PostgreSQL/MySQL) e limites de infraestrutura.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: EXEMPLOS PRÁTICOS DE RNFs (TABELA) -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <span class="slide-kicker">Aplicação no Mundo Real</span>
+          <h2 class="slide-title">Exemplos Práticos de RNFs</h2>
+          <p class="slide-subtitle">Como especificar requisitos técnicos claros em projetos reais.</p>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Categoria</th>
+                <th>Exemplo Real de Especificação Técnica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-cyan">⚡ Desempenho</span></td>
+                <td>Consulta de pedidos por cliente em <strong class="hl-cyan">&lt; 200 ms</strong> em tabela com <strong class="hl-cyan">1 milhão</strong> de registros.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-rose">🔐 Segurança</span></td>
+                <td>Senhas salvas apenas com hash criptográfico (<code class="inline">bcrypt</code>), <strong>nunca em texto puro</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-amber">💾 Confiabilidade</span></td>
+                <td>Backup automático diário às <strong class="hl-amber">03h00</strong> com retenção histórica de <strong class="hl-amber">30 dias</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-emerald">🌐 Disponibilidade</span></td>
+                <td><strong class="hl-emerald">99,9%</strong> de disponibilidade anual (máximo de <strong class="hl-emerald">~8h/ano</strong> de indisponibilidade).</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-purple">📋 Auditoria</span></td>
+                <td>Registrar <strong>quem</strong> alterou/excluiu registros financeiros e a <strong>data/hora</strong> exata (<code class="inline">TIMESTAMP</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: REGRA DE OURO - MENSURÁVEL -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <span class="slide-kicker">Engenharia de Requisitos</span>
+          <h2 class="slide-title">A Regra de Ouro: RNF precisa ser Mensurável</h2>
+          <p class="slide-subtitle">Se não é possível testar com números objetivos, não é um bom Requisito Não Funcional.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <!-- Bad Example -->
+          <div class="card card-accent-rose" style="background: rgba(244, 63, 94, 0.06); border-color: rgba(244, 63, 94, 0.35); padding: 2rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem;">
+              <span class="badge badge-rose" style="font-size: 1rem;">❌ RUIM (Subjetivo e Vago)</span>
+            </div>
+            <p style="font-size: 1.55rem; font-weight: 700; color: #fecdd3; line-height: 1.4; margin-bottom: 1.2rem;">
+              “O banco de dados deve ser rápido e seguro.”
+            </p>
+            <p class="card-text">
+              <strong>Problema:</strong> O que é “rápido”? 100 ms ou 10 segundos? O que é “seguro”? Não há critério de aceite para homologar o banco.
+            </p>
+          </div>
+
+          <!-- Good Example -->
+          <div class="card card-accent-emerald" style="background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.35); padding: 2rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem;">
+              <span class="badge badge-emerald" style="font-size: 1rem;">✅ BOM (Específico e Testável)</span>
+            </div>
+            <p style="font-size: 1.55rem; font-weight: 700; color: #a7f3d0; line-height: 1.4; margin-bottom: 1.2rem;">
+              “Suportar <span class="hl-emerald">500 consultas/segundo</span> com tempo médio <span class="hl-emerald">&lt; 1s</span> e acesso via <span class="hl-emerald">SSL</span>.”
+            </p>
+            <p class="card-text">
+              <strong>Vantagem:</strong> Permite rodar teste de carga e auditar a conexão criptografada com aprovação binária (Passou / Falhou).
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-around; text-align: center;">
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">Métrica de Carga</span>
+            <div style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--accent-cyan);">500 QPS (Queries/s)</div>
+          </div>
+          <div style="height: 32px; width: 1px; background: var(--border-subtle);"></div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">Latência Alvo</span>
+            <div style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--accent-emerald);">&lt; 1.000 ms</div>
+          </div>
+          <div style="height: 32px; width: 1px; background: var(--border-subtle);"></div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">Protocolo Exigido</span>
+            <div style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--accent-amber);">TLS / SSL Ativo</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: IMPACTO NO BANCO: DESEMPENHO -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <span class="slide-kicker">Arquitetura Física &amp; Queries</span>
+          <h2 class="slide-title">Impacto no Banco: Desempenho</h2>
+          <p class="slide-subtitle">Os 4 pilares técnicos para garantir velocidade quando a tabela cresce.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent-top">
+            <h3 class="card-title"><span>1. Índices (<code class="inline">CREATE INDEX</code>)</span></h3>
+            <p class="card-text">Evitam o temido <strong>Full Table Scan</strong> (ler a tabela inteira linha a linha). Funcionam como o índice remissivo de um livro.</p>
+            <div style="margin-top: 0.75rem;">
+              <code class="inline">CREATE INDEX idx_pedidos_cliente ON pedidos(id_cliente);</code>
+            </div>
+          </div>
+
+          <div class="card card-accent-top">
+            <h3 class="card-title"><span>2. Tipos de Dados Corretos</span></h3>
+            <p class="card-text">Evitar <code class="inline">VARCHAR(255)</code> para tudo. Tipos enxutos ocupam menos disco e cabem melhor na memória RAM.</p>
+            <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span class="badge badge-cyan">CPF: CHAR(11)</span>
+              <span class="badge badge-emerald">Moeda: DECIMAL(10,2)</span>
+            </div>
+          </div>
+
+          <div class="card card-accent-top">
+            <h3 class="card-title"><span>3. Consultas Enxutas</span></h3>
+            <p class="card-text">Evitar <code class="inline">SELECT *</code> (que trafega colunas desnecessárias pela rede) e paginar resultados sempre com <code class="inline">LIMIT</code> e <code class="inline">OFFSET</code>.</p>
+          </div>
+
+          <div class="card card-accent-top">
+            <h3 class="card-title"><span>4. Desnormalização Controlada</span></h3>
+            <p class="card-text">Armazenar a coluna <code class="inline">valor_total</code> na tabela <code class="inline">pedidos</code> para evitar <code class="inline">JOIN</code> + <code class="inline">SUM()</code> pesado a cada listagem.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: IMPACTO NO BANCO: SEGURANÇA -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <span class="slide-kicker">Proteção &amp; Governança</span>
+          <h2 class="slide-title">Impacto no Banco: Segurança</h2>
+          <p class="slide-subtitle">4 defesas obrigatórias na modelagem e no acesso aos dados.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent-rose">
+            <h3 class="card-title"><span>🔑 1. Hash de Senhas (<code class="inline">senha_hash</code>)</span></h3>
+            <p class="card-text">A coluna nunca guarda a senha real, apenas o hash unidirecional (<code class="inline">CHAR(60)</code> para <strong>bcrypt</strong> ou <strong>Argon2</strong>).</p>
+          </div>
+
+          <div class="card card-accent-amber">
+            <h3 class="card-title"><span>🗑️ 2. Exclusão Lógica / Soft Delete</span></h3>
+            <p class="card-text">Em vez de apagar o histórico com <code class="inline">DELETE</code> físico, usa-se a coluna <code class="inline">deletado_em TIMESTAMP NULL</code> para rastreabilidade.</p>
+          </div>
+
+          <div class="card card-accent-emerald">
+            <h3 class="card-title"><span>🛡️ 3. Contra SQL Injection</span></h3>
+            <p class="card-text">Nunca concatenar strings na query. Utilizar sempre <strong>consultas parametrizadas</strong> (<code class="inline">WHERE id = $1</code> ou <code class="inline">?</code>).</p>
+          </div>
+
+          <div class="card card-accent-purple">
+            <h3 class="card-title"><span>👮 4. Princípio do Menor Privilégio</span></h3>
+            <p class="card-text">O usuário da aplicação web só recebe <code class="inline">SELECT, INSERT, UPDATE</code> — <strong>jamais</strong> permissão de <code class="inline">DROP TABLE</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: IMPACTO NO BANCO: CONFIABILIDADE E DISPONIBILIDADE -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <span class="slide-kicker">Resiliência &amp; Consistência</span>
+          <h2 class="slide-title">Impacto no Banco: Confiabilidade e Disponibilidade</h2>
+          <p class="slide-subtitle">Garantindo que nenhum dado seja corrompido ou perdido em falhas.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-accent-amber">
+            <div class="card-icon" style="background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3);">⚛️</div>
+            <h3 class="card-title">1. Transações ACID</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              Operação <strong>“Tudo ou Nada”</strong> (<code class="inline">BEGIN</code> / <code class="inline">COMMIT</code> / <code class="inline">ROLLBACK</code>).
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.8); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-subtle); font-size: 0.95rem; color: var(--text-secondary);">
+              <strong>Exemplo do PIX:</strong> Se debitou da Conta A e a energia caiu antes de creditar na Conta B, o banco desfaz tudo automaticamente.
+            </div>
+          </div>
+
+          <div class="card card-accent-top">
+            <div class="card-icon">🔗</div>
+            <h3 class="card-title">2. Restrições de Integridade</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              O próprio SGBD bloqueia dados inválidos ou órfãos antes de gravar no disco:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <span class="badge badge-cyan">FOREIGN KEY (Evita pedido sem cliente)</span>
+              <span class="badge badge-cyan">NOT NULL (Campos obrigatórios)</span>
+              <span class="badge badge-cyan">UNIQUE (Impede CPF duplicado)</span>
+            </div>
+          </div>
+
+          <div class="card card-accent-emerald">
+            <div class="card-icon" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3);">🔄</div>
+            <h3 class="card-title">3. Backup + Replicação</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              Proteção contra falha de hardware ou desastre:
+            </p>
+            <ul class="clean-list" style="gap: 0.5rem;">
+              <li style="font-size: 0.98rem;">• <strong>Backup Testado:</strong> Cópia fria para restauração histórica.</li>
+              <li style="font-size: 0.98rem;">• <strong>Replicação (Primary/Replica):</strong> Servidor espelho assume em segundos se o principal cair.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: ESTUDO DE CASO: ANTES E DEPOIS NO SQL -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header" style="margin-bottom: 1.2rem;">
+          <span class="slide-kicker">Refatoração Prática</span>
+          <h2 class="slide-title">Estudo de Caso: Antes e Depois no SQL</h2>
+          <p class="slide-subtitle">Como os RNFs de Desempenho e Segurança transformam uma consulta real.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.2rem;">
+          <!-- ANTES -->
+          <div class="sql-block" style="border-color: rgba(244, 63, 94, 0.4);">
+            <div class="sql-header">
+              <div class="window-dots">
+                <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+              </div>
+              <span class="badge badge-rose">❌ ANTES (Sem RNF)</span>
+            </div>
+            <div class="sql-pre"><span class="cm">-- Vulnerável, lento e sem paginação</span>
+<span class="kw">SELECT</span> <span class="bad-hl">*</span> 
+<span class="kw">FROM</span> <span class="ident">pedidos</span> 
+<span class="kw">WHERE</span> <span class="ident">id_cliente</span> <span class="op">=</span> <span class="bad-hl"><span class="str">'123'</span></span>;</div>
+          </div>
+
+          <!-- DEPOIS -->
+          <div class="sql-block" style="border-color: rgba(16, 185, 129, 0.45);">
+            <div class="sql-header">
+              <div class="window-dots">
+                <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+              </div>
+              <span class="badge badge-emerald">✅ DEPOIS (Desempenho + Segurança)</span>
+            </div>
+            <div class="sql-pre"><span class="cm">-- Rápido, parametrizado e com Soft Delete</span>
+<span class="kw">SELECT</span> <span class="good-hl"><span class="ident">id</span>, <span class="ident">data_pedido</span>, <span class="ident">valor_total</span></span>
+<span class="kw">FROM</span> <span class="ident">pedidos</span>
+<span class="kw">WHERE</span> <span class="ident">id_cliente</span> <span class="op">=</span> <span class="good-hl"><span class="num">$1</span></span> <span class="kw">AND</span> <span class="good-hl"><span class="ident">deletado_em</span> <span class="kw">IS NULL</span></span>
+<span class="kw">LIMIT</span> <span class="good-hl"><span class="num">20</span></span>;</div>
+          </div>
+        </div>
+
+        <!-- 4 Melhorias Aplicadas -->
+        <div class="grid-2" style="gap: 0.9rem;">
+          <div class="card" style="padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.85rem;">
+            <span class="badge badge-cyan">1. Colunas Explícitas</span>
+            <span style="font-size: 0.98rem; color: var(--text-secondary);">Substitui <code class="inline">SELECT *</code> por apenas 3 colunas + <code class="inline">valor_total</code> desnormalizado.</span>
+          </div>
+          <div class="card" style="padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.85rem;">
+            <span class="badge badge-emerald">2. Parâmetro $1</span>
+            <span style="font-size: 0.98rem; color: var(--text-secondary);">Elimina risco de <strong>SQL Injection</strong> e aproveita cache do plano de execução.</span>
+          </div>
+          <div class="card" style="padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.85rem;">
+            <span class="badge badge-amber">3. Soft Delete</span>
+            <span style="font-size: 0.98rem; color: var(--text-secondary);"><code class="inline">deletado_em IS NULL</code> preserva auditoria e oculta registros excluídos.</span>
+          </div>
+          <div class="card" style="padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.85rem;">
+            <span class="badge badge-purple">4. Paginação LIMIT 20</span>
+            <span style="font-size: 0.98rem; color: var(--text-secondary);">Garante resposta &lt; 200 ms mesmo se o cliente tiver 50 mil pedidos.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: TRADE-OFFS -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <span class="slide-kicker">Engenharia de Equilíbrio</span>
+          <h2 class="slide-title">Trade-offs: Toda Escolha tem um Custo</h2>
+          <p class="slide-subtitle">Não existe banco de dados perfeito; existe banco calibrado para a necessidade do negócio.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <!-- Row 1 -->
+          <div class="tradeoff-row">
+            <div class="tradeoff-decision">
+              <span>⚡</span>
+              <span>Mais Índices</span>
+            </div>
+            <div class="tradeoff-box tradeoff-gain">
+              <span><strong>Ganho:</strong> Consultas <code class="inline">SELECT</code> muito mais rápidas</span>
+              <span>▲ Velocidade</span>
+            </div>
+            <div class="tradeoff-box tradeoff-cost">
+              <span><strong>Custo:</strong> <code class="inline">INSERT</code>, <code class="inline">UPDATE</code> e <code class="inline">DELETE</code> mais lentos</span>
+              <span>▼ Escrita</span>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="tradeoff-row">
+            <div class="tradeoff-decision">
+              <span>📋</span>
+              <span>Auditoria &amp; Soft Delete</span>
+            </div>
+            <div class="tradeoff-box tradeoff-gain">
+              <span><strong>Ganho:</strong> Rastreabilidade total e segurança jurídica</span>
+              <span>▲ Segurança</span>
+            </div>
+            <div class="tradeoff-box tradeoff-cost">
+              <span><strong>Custo:</strong> Maior consumo de armazenamento em disco</span>
+              <span>▼ Disco</span>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="tradeoff-row">
+            <div class="tradeoff-decision">
+              <span>🔐</span>
+              <span>Mais Criptografia</span>
+            </div>
+            <div class="tradeoff-box tradeoff-gain">
+              <span><strong>Ganho:</strong> Proteção máxima contra vazamento de dados</span>
+              <span>▲ Proteção</span>
+            </div>
+            <div class="tradeoff-box tradeoff-cost">
+              <span><strong>Custo:</strong> Maior processamento e uso de CPU</span>
+              <span>▼ CPU</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CONCLUSÃO E PERGUNTAS -->
+      <section class="slide" data-slide="12">
+        <div class="quote-box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">💡</div>
+          <p class="quote-text">
+            “<span class="hl-cyan">Requisitos Funcionais</span> fazem o sistema existir;<br />
+            <span class="hl-emerald">Requisitos Não Funcionais</span> fazem o sistema sobreviver em produção.”
+          </p>
+        </div>
+
+        <div style="text-align: center;">
+          <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">Obrigado! Dúvidas?</h2>
+          <p style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            David Ritter Bossa • Curso Técnico em Inteligência Artificial • Banco de Dados
+          </p>
+          <div style="display: inline-flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+            <span class="badge badge-cyan">⚡ Desempenho</span>
+            <span class="badge badge-rose">🔐 Segurança</span>
+            <span class="badge badge-amber">💎 Confiabilidade</span>
+            <span class="badge badge-emerald">🌐 Disponibilidade</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Presenter Notes Panel (Toggleable with 'N') -->
+    <aside class="notes-panel" id="notesPanel" aria-live="polite">
+      <div class="notes-header">
+        <div class="notes-title">
+          <span>🎙️ Notas do Apresentador</span>
+          <span id="notesSlideLabel">(Slide 1/12)</span>
+        </div>
+        <span class="notes-time" id="notesTimerBadge">~1.5 min</span>
+      </div>
+      <div class="notes-body" id="notesContent"></div>
+    </aside>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="footer-info">
+
+        <span>•</span>
+        <span>Requisitos Não Funcionais Aplicados a BD</span>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="Slide Anterior (Seta Esquerda)">←</button>
+        <div class="slide-counter" id="slideCounter">1 / 12</div>
+        <button class="nav-btn" id="nextBtn" title="Próximo Slide (Seta Direita)">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const presenterNotes = {
+      1: {
+        time: "00:00 - 01:30",
+        html: `<ul>
+          <li><strong>Boas-vindas:</strong> Apresentar o tema e contextualizar por que bancos de dados que funcionam em sala de aula muitas vezes travam no mundo real.</li>
+          <li><strong>Gancho:</strong> Hoje vamos aprender como Desempenho, Segurança e Confiabilidade mudam as tabelas e queries que escrevemos.</li>
+        </ul>`
+      },
+      2: {
+        time: "01:30 - 03:00",
+        html: `<ul>
+          <li><strong>Conceito:</strong> RF é o que o cliente pede ("quero cadastrar vendas"). RNF é a qualidade invisível ("não pode cair na Black Friday").</li>
+          <li><strong>Destaque na analogia:</strong> Todo carro anda (RF), mas o que diferencia um carro seguro e econômico são os RNFs (14 km/l, 5 estrelas no crash test).</li>
+        </ul>`
+      },
+      3: {
+        time: "03:00 - 04:45",
+        html: `<ul>
+          <li><strong>Contraste direto:</strong> Mostrar que o RF cria o DER (Diagrama Entidade-Relacionamento básico: tabelas e colunas de negócio).</li>
+          <li><strong>Virada de chave:</strong> O RNF adiciona índices, colunas de controle, hashes, rotinas de backup e permissões restritas.</li>
+        </ul>`
+      },
+      4: {
+        time: "04:45 - 06:30",
+        html: `<ul>
+          <li><strong>Visão geral das 5 categorias:</strong> Passar brevemente por cada card preparando a turma para a tabela prática do próximo slide.</li>
+          <li><strong>Dica:</strong> Ressaltar que todas essas categorias conversam diretamente com comandos SQL e configurações do SGBD.</li>
+        </ul>`
+      },
+      5: {
+        time: "06:30 - 08:30",
+        html: `<ul>
+          <li><strong>Leitura guiada:</strong> Destacar os números em cada linha (< 200 ms, bcrypt, 03h00 / 30 dias, 99,9% = ~8h/ano).</li>
+          <li><strong>Curiosidade técnica:</strong> Explicar que 99,9% parece quase 100%, mas ainda permite quase 8 horas e 45 minutos fora do ar no ano!</li>
+        </ul>`
+      },
+      6: {
+        time: "08:30 - 10:00",
+        html: `<ul>
+          <li><strong>Ponto alto da aula:</strong> Enfatizar que "ser rápido e seguro" é proibido em documentação técnica.</li>
+          <li><strong>Métrica = Teste:</strong> Com "500 consultas/s em < 1s via SSL", o engenheiro consegue simular a carga e dar o veredito se passou ou não.</li>
+        </ul>`
+      },
+      7: {
+        time: "10:00 - 12:00",
+        html: `<ul>
+          <li><strong>Pilar 1 (Índices):</strong> Comparar Full Table Scan com ler um livro da página 1 à 500 procurando uma palavra, versus olhar o índice no final.</li>
+          <li><strong>Pilar 2 a 4:</strong> Explicar por que CPF deve ser CHAR(11) e dinheiro DECIMAL(10,2), além do ganho de ter <code>valor_total</code> pronto no pedido.</li>
+        </ul>`
+      },
+      8: {
+        time: "12:00 - 14:00",
+        html: `<ul>
+          <li><strong>Segurança prática:</strong> Mostrar que se o banco vazar, <code>senha_hash</code> protege o usuário.</li>
+          <li><strong>Soft Delete e Privilégios:</strong> Em sistemas financeiros, nunca damos DELETE físico; usamos <code>deletado_em</code>. E a aplicação nunca deve conectar como root/postgres!</li>
+        </ul>`
+      },
+      9: {
+        time: "14:00 - 16:00",
+        html: `<ul>
+          <li><strong>Exemplo do PIX (ACID):</strong> Perguntar à turma: "E se a luz acabar no meio de um PIX?". Explicar Atomicidade (COMMIT vs ROLLBACK).</li>
+          <li><strong>Integridade e Replicação:</strong> FK evita vendas órfãs; Backup guarda histórico; Replicação mantém o sistema no ar (Disponibilidade).</li>
+        </ul>`
+      },
+      10: {
+        time: "16:00 - 17:45",
+        html: `<ul>
+          <li><strong>Comparar lado a lado:</strong> No 'Antes', <code>SELECT *</code> traz lixo, <code>'123'</code> concatenado abre brecha para SQL Injection e sem LIMIT derruba a memória.</li>
+          <li><strong>No 'Depois':</strong> 4 melhorias cirúrgicas aplicadas em apenas 4 linhas de SQL!</li>
+        </ul>`
+      },
+      11: {
+        time: "17:45 - 19:00",
+        html: `<ul>
+          <li><strong>Maturidade técnica:</strong> Perguntar: "Se índice deixa o SELECT rápido, por que não criamos índice em todas as colunas?".</li>
+          <li><strong>Resposta:</strong> Porque cada INSERT/UPDATE precisaria atualizar dezenas de árvores de índice! Tudo na computação é troca (trade-off).</li>
+        </ul>`
+      },
+      12: {
+        time: "19:00 - 20:00",
+        html: `<ul>
+          <li><strong>Fechamento de impacto:</strong> Ler a frase central com calma para fixar a mensagem principal da apresentação.</li>
+          <li><strong>Abertura para perguntas:</strong> Agradecer a atenção e abrir para dúvidas da turma e avaliação.</li>
+        </ul>`
+      }
+    };
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+    let notesOpen = false;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesToggleBtn = document.getElementById('notesToggleBtn');
+    const notesContent = document.getElementById('notesContent');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+    const notesTimerBadge = document.getElementById('notesTimerBadge');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    function updateDeck() {
+      slides.forEach((slide, idx) => {
+        const slideNum = idx + 1;
+        slide.classList.remove('active', 'prev');
+        if (slideNum === currentSlide) {
+          slide.classList.add('active');
+        } else if (slideNum < currentSlide) {
+          slide.classList.add('prev');
+        }
+      });
+
+      slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+      const progressPct = (currentSlide / totalSlides) * 100;
+      progressFill.style.width = `${progressPct}%`;
+
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+
+      const noteData = presenterNotes[currentSlide];
+      if (noteData) {
+        notesSlideLabel.textContent = `(Slide ${currentSlide}/${totalSlides})`;
+        notesTimerBadge.textContent = `⏱️ ${noteData.time}`;
+        notesContent.innerHTML = noteData.html;
+      }
+    }
+
+    function goToSlide(target) {
+      if (target < 1 || target > totalSlides) return;
+      currentSlide = target;
+      updateDeck();
+    }
+
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      notesPanel.classList.toggle('open', notesOpen);
+      notesToggleBtn.classList.toggle('active', notesOpen);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    notesToggleBtn.addEventListener('click', toggleNotes);
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        toggleNotes();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    updateDeck();
+  </script>
+</body>
+</html>
