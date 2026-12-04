@@ -933,25 +933,21 @@
         <div class="slide-header">
           <span class="slide-kicker">Camadas de Proteção</span>
           <h2 class="slide-title">Os 3 Pilares da Integridade</h2>
-          <p class="slide-subtitle">Onde a integridade em nível de tabela se encaixa no modelo relacional.</p>
         </div>
 
         <div class="grid-3" style="align-items: stretch;">
           <!-- Pilar 1 -->
-          <div class="card card-accent-indigo" style="opacity: 0.82;">
+          <div class="card card-accent-indigo" style="opacity: 0.85;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
               <div class="card-icon" style="margin-bottom: 0; background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.35);">📊</div>
-              <span class="badge" style="background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">Camada 1</span>
+              <span class="badge" style="background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">Domínio</span>
             </div>
-            <h3 class="card-title">Nível de Coluna</h3>
-            <div style="margin-bottom: 0.75rem;">
-              <span class="badge" style="background: rgba(148, 163, 184, 0.12); color: var(--text-secondary);">Integridade de Domínio</span>
-            </div>
-            <p class="card-text">
-              Define o <strong>tipo e formato</strong> do dado dentro de cada célula.
+            <h3 class="card-title" style="font-size: 1.45rem;">Nível de Coluna</h3>
+            <p class="card-text" style="font-size: 1.2rem;">
+              Tipo e formato do dado.
             </p>
-            <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--text-muted);">
-              Ex: <code class="inline">idade</code> só aceita números inteiros positivos.
+            <p style="margin-top: 1.1rem; font-size: 0.96rem; color: var(--text-muted);">
+              <strong>Ex:</strong> <code class="inline">idade</code> aceita apenas números inteiros positivos.
             </p>
           </div>
 
@@ -959,35 +955,29 @@
           <div class="card card-highlight-focus">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
               <div class="card-icon" style="margin-bottom: 0; background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan);">🔑</div>
-              <span class="badge badge-cyan">🎯 FOCO DA AULA</span>
+              <span class="badge badge-cyan">🎯 Entidade</span>
             </div>
-            <h3 class="card-title" style="color: var(--accent-cyan); font-size: 1.48rem;">Nível de Tabela</h3>
-            <div style="margin-bottom: 0.75rem;">
-              <span class="badge badge-emerald">Integridade de Entidade</span>
-            </div>
-            <p class="card-text" style="color: var(--text-primary); font-weight: 500;">
-              Garante a <strong class="hl-cyan">identidade única de cada linha</strong> dentro da própria tabela.
+            <h3 class="card-title" style="color: var(--accent-cyan); font-size: 1.55rem;">Nível de Tabela</h3>
+            <p class="card-text" style="color: var(--text-primary); font-weight: 600; font-size: 1.25rem;">
+              Identidade única de cada linha.
             </p>
-            <p style="margin-top: 1rem; font-size: 0.95rem; color: #bae6fd;">
-              Ex: Sem matrículas duplicadas e nenhum aluno sem matrícula.
+            <p style="margin-top: 1.1rem; font-size: 0.96rem; color: #bae6fd;">
+              <strong>Ex:</strong> Dois alunos não podem ter a mesma matrícula; ninguém fica sem matrícula.
             </p>
           </div>
 
           <!-- Pilar 3 -->
-          <div class="card card-accent-purple" style="opacity: 0.82;">
+          <div class="card card-accent-purple" style="opacity: 0.85;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
               <div class="card-icon" style="margin-bottom: 0; background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.35);">🔗</div>
-              <span class="badge badge-purple">Camada 3</span>
+              <span class="badge badge-purple">Referencial</span>
             </div>
-            <h3 class="card-title">Nível de Relacionamento</h3>
-            <div style="margin-bottom: 0.75rem;">
-              <span class="badge" style="background: rgba(148, 163, 184, 0.12); color: var(--text-secondary);">Integridade Referencial</span>
-            </div>
-            <p class="card-text">
-              Garante um <strong>vínculo válido</strong> entre tabelas diferentes (<code class="inline">FOREIGN KEY</code>).
+            <h3 class="card-title" style="font-size: 1.45rem;">Nível de Relacionamento</h3>
+            <p class="card-text" style="font-size: 1.2rem;">
+              Vínculo válido entre tabelas.
             </p>
-            <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--text-muted);">
-              Ex: Um pedido não pode apontar para um cliente inexistente.
+            <p style="margin-top: 1.1rem; font-size: 0.96rem; color: var(--text-muted);">
+              <strong>Ex:</strong> Um pedido não pode apontar para um <code class="inline">id_cliente</code> inexistente.
             </p>
           </div>
         </div>
@@ -996,9 +986,8 @@
       <!-- SLIDE 3: O PROBLEMA NA PRÁTICA -->
       <section class="slide" data-slide="3">
         <div class="slide-header" style="margin-bottom: 1.4rem;">
-          <span class="slide-kicker" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.12);">Tabela Sem Integridade</span>
+          <span class="slide-kicker" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.12);">Exemplo Prático</span>
           <h2 class="slide-title">O Problema na Prática</h2>
-          <p class="slide-subtitle">O que acontece quando uma tabela não protege a identidade das suas linhas?</p>
         </div>
 
         <div class="broken-table-wrap">
@@ -1047,7 +1036,7 @@
 
         <div class="sim-feedback idle" id="simFeedback">
           <span style="font-size: 1.4rem;">💡</span>
-          <span>Clique no botão acima para simular um <code class="inline">DELETE FROM alunos WHERE id_aluno = 2;</code> nesta tabela sem integridade.</span>
+          <span>Clique no botão acima para simular <code class="inline">DELETE FROM alunos WHERE id_aluno = 2;</code> nesta tabela sem integridade.</span>
         </div>
       </section>
 
@@ -1056,35 +1045,28 @@
         <div class="slide-header">
           <span class="slide-kicker">A Regra de Ouro</span>
           <h2 class="slide-title">Integridade de Entidade</h2>
-          <p class="slide-subtitle">Os dois requisitos obrigatórios de toda Chave Primária (<code class="inline">PRIMARY KEY</code>).</p>
         </div>
 
         <div class="grid-2">
-          <div class="card card-accent-cyan" style="padding: 2rem;">
+          <div class="card card-accent-cyan" style="padding: 2.2rem;">
             <div class="card-icon" style="width: 56px; height: 56px; font-size: 1.65rem;">✨</div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-              <h3 class="card-title" style="margin: 0; font-size: 1.55rem;">1. Unicidade</h3>
-              <span class="badge badge-cyan" style="font-size: 0.95rem;">UNIQUE</span>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem;">
+              <h3 class="card-title" style="margin: 0; font-size: 1.65rem;">Unicidade</h3>
+              <span class="badge badge-cyan" style="font-size: 1rem;">UNIQUE</span>
             </div>
-            <p class="card-text" style="font-size: 1.18rem;">
-              Nenhuma chave primária pode se repetir em outra linha da mesma tabela.
-            </p>
-            <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.98rem;">
-              Elimina registros duplicados e ambiguidade em <code class="inline">UPDATE</code> / <code class="inline">DELETE</code>.
+            <p class="card-text" style="font-size: 1.3rem; color: var(--text-primary);">
+              Nenhuma chave primária pode se repetir.
             </p>
           </div>
 
-          <div class="card card-accent-amber" style="padding: 2rem;">
+          <div class="card card-accent-amber" style="padding: 2.2rem;">
             <div class="card-icon" style="width: 56px; height: 56px; font-size: 1.65rem; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35);">🚫</div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-              <h3 class="card-title" style="margin: 0; font-size: 1.55rem;">2. Obrigatoriedade</h3>
-              <span class="badge badge-amber" style="font-size: 0.95rem;">NOT NULL</span>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem;">
+              <h3 class="card-title" style="margin: 0; font-size: 1.65rem;">Obrigatoriedade</h3>
+              <span class="badge badge-amber" style="font-size: 1rem;">NOT NULL</span>
             </div>
-            <p class="card-text" style="font-size: 1.18rem;">
-              Nenhum campo que faça parte da chave primária pode ficar vazio (nulo).
-            </p>
-            <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.98rem;">
-              Impede registros "fantasmas" sem identidade no banco de dados.
+            <p class="card-text" style="font-size: 1.3rem; color: var(--text-primary);">
+              Nenhuma chave primária pode ser vazia.
             </p>
           </div>
         </div>
@@ -1103,17 +1085,16 @@
         <div class="slide-header">
           <span class="slide-kicker">Entidade Chave</span>
           <h2 class="slide-title">A Família das Chaves</h2>
-          <p class="slide-subtitle">Os 4 papéis das chaves dentro de uma tabela relacional.</p>
         </div>
 
         <div class="keys-stack">
           <div class="key-card card-accent-indigo">
             <div class="key-num" style="background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.4);">1</div>
             <div>
-              <h3 class="card-title">Superchave</h3>
-              <p class="card-text">Qualquer combinação de colunas que identifica a linha de forma única (mesmo com colunas extras).</p>
-              <div style="margin-top: 0.65rem;">
-                <code class="inline">{CPF}</code> <code class="inline">{CPF, Nome}</code> <code class="inline">{ID, Email}</code>
+              <h3 class="card-title" style="font-size: 1.45rem;">Superchave</h3>
+              <p class="card-text" style="font-size: 1.15rem;">Qualquer combinação que identifica a linha.</p>
+              <div style="margin-top: 0.75rem;">
+                <span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">{CPF}</code> <code class="inline">{CPF, Nome}</code> <code class="inline">{ID, Email}</code>
               </div>
             </div>
           </div>
@@ -1121,10 +1102,10 @@
           <div class="key-card card-accent-amber">
             <div class="key-num" style="background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);">2</div>
             <div>
-              <h3 class="card-title">Chave Candidata</h3>
-              <p class="card-text">É a superchave <strong>mínima</strong> — sem nenhuma coluna sobrando. Qualquer uma pode identificar a linha sozinha.</p>
-              <div style="margin-top: 0.65rem;">
-                <code class="inline">ID</code> &nbsp; <code class="inline">CPF</code> &nbsp; <code class="inline">Matrícula</code>
+              <h3 class="card-title" style="font-size: 1.45rem;">Chave Candidata</h3>
+              <p class="card-text" style="font-size: 1.15rem;">Superchave mínima (sem colunas extras).</p>
+              <div style="margin-top: 0.75rem;">
+                <span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">ID</code> <code class="inline">CPF</code> <code class="inline">Matrícula</code>
               </div>
             </div>
           </div>
@@ -1132,10 +1113,10 @@
           <div class="key-card card-accent-cyan" style="border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08);">
             <div class="key-num" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid var(--accent-cyan);">🔑</div>
             <div>
-              <h3 class="card-title" style="color: var(--accent-cyan);">Chave Primária (PK)</h3>
-              <p class="card-text" style="color: var(--text-primary);">A chave candidata <strong>escolhida como oficial</strong> para identificar a tabela. Existe apenas <strong>1 por tabela</strong>.</p>
-              <div style="margin-top: 0.65rem;">
-                <span class="badge badge-cyan">PRIMARY KEY (id_aluno)</span>
+              <h3 class="card-title" style="color: var(--accent-cyan); font-size: 1.45rem;">Chave Primária (PK)</h3>
+              <p class="card-text" style="color: var(--text-primary); font-size: 1.15rem;">Candidata escolhida como oficial.</p>
+              <div style="margin-top: 0.75rem;">
+                <span class="badge badge-cyan">Ex: PRIMARY KEY (id_aluno)</span>
               </div>
             </div>
           </div>
@@ -1143,10 +1124,10 @@
           <div class="key-card card-accent-emerald">
             <div class="key-num" style="background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);">4</div>
             <div>
-              <h3 class="card-title">Chave Alternativa</h3>
-              <p class="card-text">As chaves candidatas restantes que não viraram PK — protegidas no banco com a restrição <code class="inline">UNIQUE</code>.</p>
-              <div style="margin-top: 0.65rem;">
-                <span class="badge badge-emerald">UNIQUE (cpf)</span>
+              <h3 class="card-title" style="font-size: 1.45rem;">Chave Alternativa</h3>
+              <p class="card-text" style="font-size: 1.15rem;">Candidatas restantes (protegidas com <code class="inline">UNIQUE</code>).</p>
+              <div style="margin-top: 0.75rem;">
+                <span class="badge badge-emerald">Ex: UNIQUE (cpf)</span>
               </div>
             </div>
           </div>
@@ -1156,46 +1137,45 @@
       <!-- SLIDE 6: CLASSIFICAÇÕES DA CHAVE PRIMÁRIA -->
       <section class="slide" data-slide="6">
         <div class="slide-header">
-          <span class="slide-kicker">Decisões de Modelagem</span>
+          <span class="slide-kicker">Modelagem</span>
           <h2 class="slide-title">Classificações da Chave Primária</h2>
-          <p class="slide-subtitle">Como escolher a estrutura e a origem da chave primária no projeto.</p>
         </div>
 
         <div class="grid-2">
           <!-- Grupo 1: Quantidade de colunas -->
-          <div class="card card-accent-cyan" style="display: flex; flex-direction: column; gap: 1.15rem;">
-            <span class="badge badge-cyan" style="align-self: flex-start;">QUANTO À QUANTIDADE DE COLUNAS</span>
+          <div class="card card-accent-cyan" style="display: flex; flex-direction: column; gap: 1.2rem;">
+            <span class="badge badge-cyan" style="align-self: flex-start;">QUANTIDADE DE COLUNAS</span>
 
-            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 12px;">
-              <h3 class="card-title" style="font-size: 1.25rem;">🔹 Simples</h3>
-              <p class="card-text">Formada por apenas <strong>1 coluna</strong>.</p>
-              <div style="margin-top: 0.6rem;"><code class="inline">id_aluno</code></div>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.35rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.4rem;">🔹 Simples</h3>
+              <p class="card-text" style="font-size: 1.15rem;">1 coluna.</p>
+              <div style="margin-top: 0.65rem;"><span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">id_aluno</code></div>
             </div>
 
-            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); padding: 1.2rem; border-radius: 12px;">
-              <h3 class="card-title" style="font-size: 1.25rem;">🔸 Composta</h3>
-              <p class="card-text">Combina <strong>2 ou mais colunas</strong> para formar a unicidade.</p>
-              <div style="margin-top: 0.6rem;"><code class="inline">id_aluno</code> + <code class="inline">id_curso</code></div>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); padding: 1.35rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.4rem;">🔸 Composta</h3>
+              <p class="card-text" style="font-size: 1.15rem;">2+ colunas.</p>
+              <div style="margin-top: 0.65rem;"><span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">id_aluno</code> + <code class="inline">id_curso</code></div>
             </div>
           </div>
 
           <!-- Grupo 2: Origem do valor -->
-          <div class="card card-accent-emerald" style="display: flex; flex-direction: column; gap: 1.15rem;">
-            <span class="badge badge-emerald" style="align-self: flex-start;">QUANTO À ORIGEM DO VALOR</span>
+          <div class="card card-accent-emerald" style="display: flex; flex-direction: column; gap: 1.2rem;">
+            <span class="badge badge-emerald" style="align-self: flex-start;">ORIGEM DO VALOR</span>
 
-            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 12px;">
-              <h3 class="card-title" style="font-size: 1.25rem;">🌍 Natural</h3>
-              <p class="card-text">Já existe no mundo real e carrega significado de negócio.</p>
-              <div style="margin-top: 0.6rem;"><code class="inline">CPF</code> &nbsp; <code class="inline">Placa</code> &nbsp; <code class="inline">ISBN</code></div>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.35rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.4rem;">🌍 Natural</h3>
+              <p class="card-text" style="font-size: 1.15rem;">Já existe no mundo real.</p>
+              <div style="margin-top: 0.65rem;"><span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">CPF</code> <code class="inline">Placa</code> <code class="inline">ISBN</code></div>
             </div>
 
-            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.45); padding: 1.2rem; border-radius: 12px;">
+            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.45); padding: 1.35rem; border-radius: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
-                <h3 class="card-title" style="font-size: 1.25rem; margin: 0; color: var(--accent-emerald);">⚙️ Artificial (Surrogate)</h3>
-                <span class="badge badge-emerald">★ Preferida no mercado</span>
+                <h3 class="card-title" style="font-size: 1.4rem; margin: 0; color: var(--accent-emerald);">⚙️ Artificial (Surrogate)</h3>
+                <span class="badge badge-emerald">★ Mais usada</span>
               </div>
-              <p class="card-text" style="color: var(--text-primary);">Criada pelo sistema exclusivamente para identificar a linha (nunca muda).</p>
-              <div style="margin-top: 0.6rem;"><code class="inline">AUTO_INCREMENT</code> &nbsp; <code class="inline">UUID</code></div>
+              <p class="card-text" style="color: var(--text-primary); font-size: 1.15rem;">Criada pelo sistema.</p>
+              <div style="margin-top: 0.65rem;"><span style="color: var(--text-muted); font-size: 0.92rem;">Ex:</span> <code class="inline">AUTO_INCREMENT</code> <code class="inline">UUID</code></div>
             </div>
           </div>
         </div>
@@ -1204,9 +1184,8 @@
       <!-- SLIDE 7: NA PRÁTICA: NÍVEL DE TABELA NO SQL -->
       <section class="slide" data-slide="7">
         <div class="slide-header" style="margin-bottom: 1.4rem;">
-          <span class="slide-kicker">Implementação SQL</span>
+          <span class="slide-kicker">Exemplo Prático SQL</span>
           <h2 class="slide-title">Na Prática: Nível de Tabela no SQL</h2>
-          <p class="slide-subtitle">Quando a regra envolve mais de uma coluna, declaramos a <code class="inline">CONSTRAINT</code> no final da tabela.</p>
         </div>
 
         <div class="sql-layout">
@@ -1230,7 +1209,7 @@
 );</div>
           </div>
 
-          <!-- Callouts explicativos -->
+          <!-- Callouts explicativos do exemplo -->
           <div style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
             <div class="card card-accent-indigo" style="padding: 1.2rem 1.35rem;">
               <span class="badge" style="background: rgba(129, 140, 248, 0.15); color: #a5b4fc; margin-bottom: 0.5rem;">Nível de Coluna</span>
@@ -1249,7 +1228,7 @@
             <div class="card card-accent-emerald" style="padding: 1.2rem 1.35rem;">
               <span class="badge badge-emerald" style="margin-bottom: 0.5rem;">chk_datas (Validação Cruzada)</span>
               <p class="card-text" style="font-size: 0.98rem;">
-                Compara <strong>duas colunas da mesma linha</strong>: término nunca menor que o início.
+                Compara <strong>duas colunas da mesma linha</strong>: data de término nunca menor que a de início.
               </p>
             </div>
           </div>
@@ -1259,7 +1238,7 @@
       <!-- SLIDE 8: ENCERRAMENTO -->
       <section class="slide" data-slide="8">
         <div class="slide-header" style="margin-bottom: 1.5rem;">
-          <span class="slide-kicker" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.1);">Resumo &amp; Fechamento</span>
+          <span class="slide-kicker" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.1);">Resumo</span>
           <h2 class="slide-title">Encerramento</h2>
         </div>
 
@@ -1271,11 +1250,11 @@
             </li>
             <li>
               <span class="check-circle">✓</span>
-              <span>Previne <strong>duplicidade</strong>, registros "fantasmas" e perda de controle dos dados.</span>
+              <span>Previne duplicidade e perda de controle dos dados.</span>
             </li>
             <li>
               <span class="check-circle">✓</span>
-              <span>O próprio banco de dados (<strong class="hl-emerald">SGBD</strong>) garante e blinda a regra automaticamente.</span>
+              <span>O banco de dados (<strong class="hl-emerald">SGBD</strong>) garante a regra automaticamente.</span>
             </li>
           </ul>
         </div>
