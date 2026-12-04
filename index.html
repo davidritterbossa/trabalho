@@ -1,337 +1,3 @@
-Conversation Log
-Crie uma apresentação interativa e profissional de 12 slides em [HTML/CSS/JS (single-file) OU React + Tailwind OU Python com python-pptx] sobre o tema "Requisitos Não Funcionais Aplicados a Banco de Dados", voltada para uma apresentação de 20 minutos em um curso técnico.
-
-### Diretrizes Visuais e de UX
-- Design moderno, limpo e técnico (estilo dark mode profissional com alto contraste, tipografia legível para projetor/telão, sem poluição visual).
-- Navegação por teclado (setas esquerda/direita), barra de progresso no rodapé e numeração de slides (ex: 3 / 12).
-- Blocos de código SQL com syntax highlighting legível.
-- Pouco texto por slide: priorize tópicos curtos, tabelas comparativas, ícones e destaque visual para os números e termos técnicos.
-- Inclua um modo opcional de "Notas do Apresentador" (atalho tecla 'N' ou botão discreto) com lembretes rápidos do que falar em cada slide.
-
-### Estrutura Obrigatória dos 12 Slides
-
-Slide 1 — Capa
-- Título: Requisitos Não Funcionais Aplicados a Banco de Dados
-- Subtítulo: Como desempenho, segurança e confiabilidade moldam a estrutura dos dados
-- Rodapé: David Ritter Bossa | Curso Técnico | Banco de Dados
-
-Slide 2 — O que são Requisitos Não Funcionais (RNFs)?
-- Definem COMO o sistema opera (qualidades, desempenho, segurança, limites).
-- Analogia visual do carro: Acelerar/Frear (RF) vs. 14 km/l e 5 estrelas de segurança (RNF).
-
-Slide 3 — RF vs. RNF no Banco de Dados
-- Comparação lado a lado:
-  - RF (O quê): Define quais tabelas e colunas existem (esqueleto).
-  - RNF (Como): Define índices, criptografia, backup e permissões (sobrevivência em produção).
-
-Slide 4 — Principais Categorias de RNFs
-- Cards visuais para: Desempenho, Segurança, Disponibilidade, Confiabilidade e Portabilidade/Restrições.
-
-Slide 5 — Exemplos Práticos de RNFs (Tabela de Destaque)
-- Tabela com 2 colunas (Categoria | Exemplo Real):
-  - Desempenho: Consulta de pedidos por cliente em < 200 ms com 1 milhão de registros.
-  - Segurança: Senhas salvas apenas com hash criptográfico (bcrypt), nunca em texto puro.
-  - Confiabilidade: Backup automático diário às 03h00 com retenção de 30 dias.
-  - Disponibilidade: 99,9% de disponibilidade (~8h/ano de indisponibilidade máxima).
-  - Auditoria: Registrar quem alterou/excluiu registros financeiros e a data/hora.
-
-Slide 6 — A Regra de Ouro: RNF precisa ser Mensurável
-- Comparação visual ❌ vs ✅:
-  - ❌ Ruim: "O banco de dados deve ser rápido e seguro."
-  - ✅ Bom: "Suportar 500 consultas/segundo com tempo médio < 1s e acesso via SSL."
-
-Slide 7 — Impacto no Banco: Desempenho
-- 4 pilares em cards: Índices (CREATE INDEX vs Full Table Scan), Tipos de Dados Corretos (CHAR(11), DECIMAL(10,2)), Consultas Enxutas (evitar SELECT *, usar LIMIT/OFFSET) e Desnormalização Controlada (coluna valor_total).
-
-Slide 8 — Impacto no Banco: Segurança
-- 4 pilares em cards: Hash de Senhas (senha_hash), Exclusão Lógica / Soft Delete (deletado_em), Contra SQL Injection (consultas parametrizadas $1) e Princípio do Menor Privilégio (sem DROP TABLE para a aplicação).
-
-Slide 9 — Impacto no Banco: Confiabilidade e Disponibilidade
-- 3 pilares: Transações ACID (tudo ou nada — exemplo do PIX), Restrições de Integridade (FK, NOT NULL, UNIQUE) e Backup + Replicação.
-
-Slide 10 — Estudo de Caso: Antes e Depois no SQL
-- Comparação de código lado a lado:
-  - Antes (Sem RNF):
-    SELECT * FROM pedidos WHERE id_cliente = '123';
-  - Depois (Com RNF de Desempenho + Segurança):
-    SELECT id, data_pedido, valor_total
-    FROM pedidos
-    WHERE id_cliente = $1 AND deletado_em IS NULL
-    LIMIT 20;
-- Destacar visualmente as 4 melhorias aplicadas.
-
-Slide 11 — Trade-offs (Toda Escolha tem um Custo)
-- Tabela/cards mostrando o equilíbrio:
-  - Mais Índices -> SELECT rápido / INSERT e UPDATE mais lentos.
-  - Mais Auditoria e Soft Delete -> Mais segurança / Maior uso de disco.
-  - Mais Criptografia -> Mais proteção / Maior uso de CPU.
-
-Slide 12 — Conclusão e Perguntas
-- Frase de destaque central: "Requisitos Funcionais fazem o sistema existir; Requisitos Não Funcionais fazem o sistema sobreviver em produção."
-- Encerramento: Obrigado! Dúvidas?
-
-Criei a apresentação interativa completa de 12 slides em formato HTML/CSS/JS single-file (sem dependências externas de bibliotecas, pronta para abrir direto no navegador mesmo offline).
-
-📁 Arquivo Gerado
-index.html
-
-Dica: Como você não estava com uma pasta aberta no editor, criei o projeto no subdiretório C:\Users\bossa.7943\.gemini\antigravity\scratch\apresentacao-rnf-bd. Recomendo definir essa pasta como seu workspace ativo caso queira fazer ajustes ou adicionar novos arquivos.
-
-✨ Recursos Inclusos na Apresentação
-Design Dark Mode Profissional para Projetor/Telão:
-Alto contraste com paleta técnica (#090d16, #111827, destaques em ciano, esmeralda, âmbar e rosa), tipografia grande e limpa (Inter + JetBrains Mono).
-Navegação e Controles Interativos:
-← / →, PageUp / PageDown ou Espaço: Avança e volta pelos 12 slides.
-Home / End: Vai para o primeiro ou último slide.
-N (ou botão no topo): Abre/fecha o painel flutuante de Notas do Apresentador, com o roteiro do que falar e a marcação de tempo sugerida para fechar exatamente em 20 minutos.
-F (ou botão no topo): Alterna o modo Tela Cheia (Fullscreen) para apresentação.
-Barra de progresso dinâmica e contador (1 / 12 até 12 / 12) no rodapé.
-Estrutura Completa dos 12 Slides:
-Todos os 12 slides seguem exatamente a estrutura solicitada (Capa com identificação de David Ritter Bossa, analogia do carro, RF vs. RNF, 5 categorias, tabela prática, regra de ouro ❌ vs. ✅, 4 pilares de desempenho, 4 pilares de segurança, 3 pilares de confiabilidade/disponibilidade com PIX/ACID, estudo de caso SQL com syntax highlighting Antes vs. Depois, trade-offs e conclusão).
-gerar tbm em arquivo ppt
-
-O arquivo PowerPoint (.pptx) com os 12 slides também foi gerado!
-
-📊 Arquivos Disponíveis
-Apresentação PowerPoint (.pptx): Requisitos_Nao_Funcionais_Banco_de_Dados.pptx
-Script Gerador Python (python-pptx): gerar_pptx.py
-Apresentação Web Interativa (HTML): index.html
-✨ Destaques do arquivo .pptx
-Formato Widescreen 16:9 (13.333" x 7.5") com Dark Mode de alto contraste pensado para projetor/telão.
-Notas do Apresentador Nativas: Todos os 12 slides possuem as anotações e a sugestão de tempo inseridas diretamente no campo de Anotações do PowerPoint (visíveis no Modo de Exibição do Apresentador ao projetar).
-Barra de Progresso e Numeração: Cada slide traz a barra de progresso proporcional e o contador (1 / 12 até 12 / 12) no rodapé, além de cards visuais, tabela formatada e blocos de código SQL em fonte monoespaçada (Consolas).
-olá, sou eu novamente preciso de mais uma apresentação, vou te mandar o texto (aula) em um primeiro prompt, e o roteiro de apresentação no segundo ok?
-
-Olá! Combinado, pode mandar o texto da aula primeiro. Assim que você enviar o roteiro no segundo prompt, eu monto a apresentação completa para você (em HTML interativo e/ou PowerPoint .pptx, como preferir). Pode enviar!
-
-Em bancos de dados relacionais, a **integridade em nível de tabela** (também chamada de **Integridade de Entidade**) é o conjunto de regras que garante que cada linha (registro) de uma tabela represente um objeto real único e identificável, sem duplicatas nem registros "fantasmas".
-
----
-
-## 1. Onde o "Nível de Tabela" se encaixa na Integridade de Dados?
-
-Antes de aprofundar, vale situar a sua turma nos **três pilares clássicos da integridade** em bancos relacionais:
-
-| Nível | Nome Técnico | O que protege? | Exemplo prático |
-| --- | --- | --- | --- |
-| **Coluna (Atributo)** | Integridade de Domínio | Garante que o valor dentro de uma célula seja do tipo e formato corretos. | A coluna `idade` só aceita números inteiros positivos. |
-| **Tabela (Linha)** | **Integridade de Entidade** | Garante que **cada linha seja única** e identificável por uma chave. | Dois alunos não podem ter a mesma matrícula; ninguém fica sem matrícula. |
-| **Relacionamento** | Integridade Referencial | Garante que o vínculo entre duas tabelas diferentes seja válido. | Um pedido não pode apontar para um `id_cliente` que não existe. |
-
-O foco da sua apresentação é o **meio da tabela acima**: como garantir que a própria tabela seja consistente por dentro.
-
----
-
-## 2. Integridade de Entidade (A Regra de Ouro)
-
-No modelo relacional, cada tabela representa uma **Entidade** (ex: `Aluno`, `Produto`, `Cliente`) e cada linha representa uma instância única dessa entidade.
-
-A **Regra da Integridade de Entidade** determina dois requisitos obrigatórios para a **Chave Primária (Primary Key - PK)** de qualquer tabela:
-
-1. **Unicidade (`UNIQUE`):** Nenhum valor da chave primária pode se repetir em outra linha da mesma tabela.
-2. **Obrigatoriedade (`NOT NULL`):** Nenhum campo que faça parte da chave primária pode ficar vazio (nulo).
-
-> **Por que isso existe?** Se você tiver duas linhas idênticas chamadas "João Silva" sem um identificador único, o banco de dados não consegue saber qual delas atualizar ou excluir. E se a chave for `NULL`, significa que o registro existe, mas não tem identidade — o que quebra a lógica do modelo relacional.
-
----
-
-## 3. Entidade Chave: Os Tipos de Chaves na Tabela
-
-Para dominar o assunto na apresentação, você precisa diferenciar os tipos de chaves que operam dentro de uma tabela:
-
-* **Superchave:** Qualquer conjunto de uma ou mais colunas capaz de identificar uma linha de forma única (ex: `{CPF}`, `{CPF, Nome}`, `{ID, Email}`). Pode conter colunas extras desnecessárias.
-* **Chave Candidata:** É uma superchave **mínima** (sem colunas sobrando). Em uma tabela `Funcionarios`, tanto `CPF` quanto `Matricula` quanto `Email_Corporativo` são chaves candidatas — qualquer uma delas poderia identificar o funcionário sozinha.
-* **Chave Primária (PK):** É a chave candidata **escolhida** pelo projetista para ser a identidade oficial da tabela. Só existe **uma** por tabela.
-* **Chave Alternativa (ou Secundária):** São as chaves candidatas que *não* foram escolhidas como primária. No banco de dados, costumam receber a restrição `UNIQUE` para impedir duplicidade (ex: escolheu `ID` como PK, mas manteve `CPF` como `UNIQUE`).
-
-### Classificações importantes da Chave Primária
-
-* **Simples vs. Composta:** A **simples** usa apenas 1 coluna (ex: `id_aluno`). A **composta** combina 2 ou mais colunas para formar a unicidade (ex: em uma tabela de matrículas, `{id_aluno, id_curso}` juntos garantem que o aluno não se matricule duas vezes no mesmo curso).
-* **Natural vs. Artificial (Surrogate):** A **natural** já existe no mundo real (ex: `CPF`, `Placa`, `ISBN`). A **artificial** é criada pelo sistema apenas para identificar o registro (ex: `id_cliente` com `AUTO_INCREMENT` ou `UUID`). Na prática profissional, chaves artificiais são preferidas porque nunca mudam por regras de negócio.
-
----
-
-## 4. Restrições (Constraints) de Nível de Tabela no SQL
-
-No SQL, existe uma diferença sintática importante que costuma cair em provas e surpreender professores em apresentações: **restrições de nível de coluna** vs. **restrições de nível de tabela**.
-
-* **Nível de Coluna:** Declarada na mesma linha da coluna. Só pode validar aquela única coluna.
-* **Nível de Tabela:** Declarada no final do `CREATE TABLE`, separada por vírgula. É **obrigatória** quando a regra envolve **mais de uma coluna ao mesmo tempo** (como chaves primárias compostas ou validações cruzadas).
-
-Veja o exemplo prático em SQL:
-
-```sql
-CREATE TABLE matriculas (
-    id_aluno INT NOT NULL,
-    id_curso INT NOT NULL,
-    data_inicio DATE NOT NULL,
-    data_termino DATE,
-    codigo_certificado VARCHAR(20),
-
-    -- RESTRIÇÕES EM NÍVEL DE TABELA:
-    -- 1. Chave Primária Composta (Integridade de Entidade)
-    CONSTRAINT pk_matriculas PRIMARY KEY (id_aluno, id_curso),
-
-    -- 2. Chave Alternativa (Unicidade)
-    CONSTRAINT uq_certificado UNIQUE (codigo_certificado),
-
-    -- 3. Regra de validação entre duas colunas da mesma tabela
-    CONSTRAINT chk_datas CHECK (data_termino IS NULL OR data_termino >= data_inicio)
-);
-
-```
-
-Repare no uso de `CONSTRAINT nome_da_regra`: dar nome às restrições em nível de tabela é uma boa prática porque facilita identificar qual regra falhou quando o banco retorna uma mensagem de erro.
-
----
-
-## 5. Como arrasar na apresentação do curso técnico
-
-Para prender a atenção da turma e mostrar domínio técnico, estruture sua fala em 3 momentos curtos:
-
-1. **Comece com uma analogia do mundo real:** Pergunte à turma: *"Se duas pessoas na sala tiverem o mesmo nome, como a escola sabe quem tirou nota 10?"* A resposta (número de matrícula ou CPF) introduz perfeitamente a **Integridade de Entidade**.
-2. **Mostre uma tabela "quebrada" no slide:** Monte um slide com 4 linhas de uma tabela `Clientes` onde um cliente está sem `ID` (`NULL`) e dois clientes têm o `ID = 2`. Pergunte o que acontece se o sistema tentar executar `DELETE FROM Clientes WHERE ID = 2`. Isso prova na prática por que a regra existe.
-3. **Feche com o código SQL:** Mostre um `CREATE TABLE` enxuto destacando a `PRIMARY KEY` e a `UNIQUE`, explicando que o SGBD (MySQL, PostgreSQL, SQL Server) bloqueia automaticamente qualquer inserção que viole essas regras.
-
-Texto da aula recebido! Excelente conteúdo sobre Integridade em Nível de Tabela (Integridade de Entidade).
-
-Pode mandar agora o roteiro da apresentação no segundo prompt (e me avise se vai querer nos dois formatos novamente — HTML interativo + PowerPoint .pptx — ou apenas em um deles).
-
-### Slide 1: Capa
-
-**No Slide:**
-
-* **Título:** Nível de Tabela: Integridade e Entidade Chave
-* **Subtítulo:** Garantindo a identidade e a consistência dos dados no modelo relacional
-* **Rodapé:** David Ritter Bossa | Curso Técnico em Inteligência Artificial
-
-**O que falar:**
-"Olá, pessoal. Hoje vamos falar sobre um dos pilares que impedem um banco de dados de virar uma bagunça: a integridade em nível de tabela, também conhecida como Integridade de Entidade, e o papel fundamental das chaves."
-
----
-
-### Slide 2: Os 3 Pilares da Integridade
-
-**No Slide:**
-
-* **Nível de Coluna (Domínio):** Tipo e formato do dado.
-* **Nível de Tabela (Entidade):** Identidade única de cada linha. *(destaque em negrito ou cor diferente)*
-* **Nível de Relacionamento (Referencial):** Vínculo válido entre tabelas.
-
-**O que falar:**
-"Em bancos relacionais, a proteção dos dados acontece em três camadas. A primeira é a coluna, que garante que uma idade seja um número. A terceira é o relacionamento, que conecta tabelas diferentes. O nosso foco hoje está bem no meio: o nível de tabela, que garante que cada linha dentro da própria tabela seja única e confiável."
-
----
-
-### Slide 3: O Problema na Prática
-
-**No Slide:**
-*(Inserir uma pequena tabela visual com 3 linhas)*
-
-| id_aluno | nome | curso |
-| --- | --- | --- |
-| **NULL** | Ana Silva | IA |
-| **2** | João Souza | IA |
-| **2** | João Souza | IA |
-
-**O que falar:**
-"Imaginem essa tabela no sistema da escola. A Ana não tem ID, e existem dois registros idênticos com o ID 2. Se eu precisar atualizar a nota do João ou excluir um cadastro duplicado rodando um `DELETE WHERE id = 2`, o banco apaga os dois. Sem integridade de entidade, o sistema perde o controle sobre quem é quem."
-
----
-
-### Slide 4: Integridade de Entidade (A Regra de Ouro)
-
-**No Slide:**
-
-* **Unicidade (`UNIQUE`):** Nenhuma chave primária pode se repetir.
-* **Obrigatoriedade (`NOT NULL`):** Nenhuma chave primária pode ser vazia.
-* **Resultado:** Todo registro é 100% identificável.
-
-**O que falar:**
-"Para resolver aquele problema, o modelo relacional cria a Regra da Integridade de Entidade. Ela exige duas coisas da Chave Primária: ela precisa ser única, para não haver duplicatas, e não pode ser nula, porque um registro sem identidade é um registro fantasma. Se alguém tentar quebrar isso, o próprio banco de dados bloqueia a operação."
-
----
-
-### Slide 5: A Família das Chaves
-
-**No Slide:**
-
-* **Superchave:** Qualquer combinação que identifica a linha.
-* **Chave Candidata:** A superchave mínima (ex: `ID`, `CPF`, `Matrícula`).
-* **Chave Primária (PK):** A candidata escolhida como oficial.
-* **Chave Alternativa:** As candidatas restantes (protegidas com `UNIQUE`).
-
-**O que falar:**
-"Dentro de uma tabela, nem toda chave tem o mesmo papel. Pensem num cadastro de alunos: tanto o CPF quanto a matrícula identificam o aluno sozinhos — elas são chaves candidatas. A que nós escolhemos para ser o identificador oficial vira a Chave Primária. As outras que sobraram viram chaves alternativas, e a gente coloca uma trava `UNIQUE` nelas para ninguém cadastrar dois CPFs iguais."
-
----
-
-### Slide 6: Classificações da Chave Primária
-
-**No Slide:**
-
-* **Simples:** 1 coluna (`id_aluno`).
-* **Composta:** 2+ colunas (`id_aluno` + `id_curso`).
-* **Natural:** Já existe no mundo real (`CPF`, `Placa`).
-* **Artificial (Surrogate):** Criada pelo sistema (`AUTO_INCREMENT`, `UUID`).
-
-**O que falar:**
-"Na hora de modelar, escolhemos o formato da chave. Ela pode ser simples, usando uma coluna só, ou composta, juntando duas colunas — muito comum em tabelas de matrícula, para impedir que o mesmo aluno se matricule duas vezes no mesmo curso. Além disso, no mercado de trabalho, preferimos chaves artificiais, como um ID numérico ou UUID, em vez de chaves naturais como CPF, porque regras do mundo real mudam, mas o ID interno nunca precisa mudar."
-
----
-
-### Slide 7: Na Prática: Nível de Tabela no SQL
-
-**No Slide:**
-
-```sql
-CREATE TABLE matriculas (
-    id_aluno INT NOT NULL,
-    id_curso INT NOT NULL,
-    data_inicio DATE NOT NULL,
-    data_termino DATE,
-
-    -- Restrições em Nível de Tabela:
-    CONSTRAINT pk_matriculas PRIMARY KEY (id_aluno, id_curso),
-    CONSTRAINT chk_datas CHECK (data_termino >= data_inicio)
-);
-
-```
-
-**O que falar:**
-"No SQL, a diferença prática está aqui embaixo. Quando a regra envolve apenas uma coluna, escrevemos na mesma linha dela. Mas quando precisamos de uma chave composta ou de uma regra que compara duas colunas da mesma tabela — como garantir que a data de término não seja menor que a de início — somos obrigados a declarar a `CONSTRAINT` no nível de tabela, lá no final do comando."
-
----
-
-### Slide 8: Encerramento
-
-**No Slide:**
-
-* Integridade de Entidade = **Chave Primária (`UNIQUE` + `NOT NULL`)**.
-* Previne duplicidade e perda de controle dos dados.
-* O banco de dados (SGBD) garante a regra automaticamente.
-* **Obrigado! Dúvidas?**
-
-**O que falar:**
-"Resumindo: a integridade em nível de tabela é o que garante que cada linha represente um dado real e único. Quando definimos bem nossas chaves primárias, alternativas e constraints no banco, tiramos esse peso do código da aplicação e deixamos o próprio SGBD blindar os nossos dados. Muito obrigado, e fico aberto para dúvidas."
-
-pode ser somente em html interativo
-
-Apresentação interativa de 8 slides criada em HTML/CSS/JS single-file, seguindo exatamente o seu roteiro e mantendo o padrão visual Dark Mode profissional para projetor/telão.
-
-📁 Arquivo Gerado
-index.html
-✨ Destaques desta Apresentação
-Roteiro de Fala Integrado (Tecla N): Todo o texto de "O que falar" de cada um dos 8 slides já está carregado no painel flutuante de notas.
-Simulação Interativa no Slide 3 (O Problema na Prática): Além da tabela com NULL (Ana Silva) e IDs duplicados (2 — João Souza), incluí um botão ▶ Executar: DELETE WHERE id_aluno = 2 (com opção de restaurar) para você clicar ao vivo na frente da turma e mostrar o banco apagando os dois registros ao mesmo tempo.
-Destaque Visual Estratégico:
-Slide 2: Card central (Nível de Tabela / Integridade de Entidade) em destaque destacado dos outros dois pilares.
-Slide 4: Fórmula visual UNIQUE + NOT NULL → 100% identificável.
-Slide 7: Código SQL completo de CREATE TABLE matriculas com syntax highlighting, realce nas linhas das CONSTRAINT em nível de tabela e cards laterais explicando a diferença para nível de coluna.
-Atalhos de Apresentação:
-← / →, Espaço, PageUp / PageDown, Home / End: Navegação entre slides.
-N: Abre/fecha o roteiro de fala.
-F: Modo tela cheia (Fullscreen).
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -362,11 +28,13 @@ F: Modo tela cheia (Fullscreen).
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', Consolas, "Courier New", monospace;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -377,6 +45,7 @@ F: Modo tela cheia (Fullscreen).
       user-select: none;
       -webkit-font-smoothing: antialiased;
     }
+
     /* Ambient Background */
     .ambient-bg {
       position: fixed;
@@ -387,9 +56,1394 @@ F: Modo tela cheia (Fullscreen).
         radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.10), transparent 42%),
         radial-gradient(circle at 86% 80%, rgba(129, 140, 248, 0.09), transparent 44%),
         radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.03), transparent 60%);
-Python Truco Game Development
-Jogo truco teste
-Updated 20 de ago., 21:55
-Apresentação Requisitos Não Funcionais Banco
-Outside of Project
-Updated 21:44
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+    }
+
+    /* Layout */
+    .deck-container {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      height: 58px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .action-btn {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      color: var(--text-primary);
+      border-color: var(--border-highlight);
+    }
+
+    .action-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .kbd-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-muted);
+    }
+
+    /* Slides Viewport */
+    .slides-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2.2rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px) scale(0.99);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.35s;
+      max-width: 1460px;
+      margin: 0 auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.prev {
+      transform: translateX(-36px) scale(0.99);
+    }
+
+    /* Headers */
+    .slide-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-title {
+      font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+      color: var(--text-secondary);
+      margin-top: 0.45rem;
+      font-weight: 400;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-accent-cyan { border-top: 3px solid var(--accent-cyan); }
+    .card-accent-emerald { border-top: 3px solid var(--accent-emerald); }
+    .card-accent-amber { border-top: 3px solid var(--accent-amber); }
+    .card-accent-rose { border-top: 3px solid var(--accent-rose); }
+    .card-accent-purple { border-top: 3px solid var(--accent-purple); }
+    .card-accent-indigo { border-top: 3px solid var(--accent-indigo); }
+
+    .card-highlight-focus {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(17, 24, 39, 0.92) 100%);
+      border: 2px solid var(--accent-cyan);
+      box-shadow: 0 0 36px -10px rgba(56, 189, 248, 0.35);
+      transform: scale(1.03);
+    }
+
+    .card-highlight-focus:hover {
+      transform: scale(1.04) translateY(-2px);
+      border-color: var(--accent-cyan);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .card-text {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Badges & Inline Code */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.68rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-cyan {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-rose {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .badge-purple {
+      background: rgba(192, 132, 252, 0.14);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #7dd3fc;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+    }
+
+    /* Cover Slide */
+    .cover-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1120px;
+    }
+
+    .cover-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-title {
+      font-size: clamp(2.9rem, 4.9vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.28rem, 2.05vw, 1.7rem);
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 860px;
+      margin-bottom: 2.8rem;
+      font-weight: 400;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+    }
+
+    .meta-item strong {
+      color: var(--text-primary);
+    }
+
+    /* Slide 3 Broken Table & Interactive Simulation */
+    .broken-table-wrap {
+      background: var(--bg-card-strong);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    .broken-table-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.4rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.demo-table th {
+      background: rgba(30, 41, 59, 0.55);
+      padding: 1rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.demo-table td {
+      padding: 1.2rem 1.5rem;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all 0.35s ease;
+    }
+
+    table.demo-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-null td {
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    tr.row-dup td {
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    tr.row-deleted td {
+      background: rgba(244, 63, 94, 0.28) !important;
+      color: #fda4af !important;
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .sim-btn {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 20px -5px rgba(244, 63, 94, 0.5);
+    }
+
+    .sim-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .sim-btn.reset {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+      box-shadow: none;
+    }
+
+    .sim-feedback {
+      margin-top: 1rem;
+      padding: 1rem 1.3rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      transition: all 0.25s ease;
+    }
+
+    .sim-feedback.idle {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      color: var(--text-secondary);
+    }
+
+    .sim-feedback.danger {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fecdd3;
+    }
+
+    /* Formula Box (Slide 4) */
+    .formula-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 1.35rem 2rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 12px 30px -12px rgba(16, 185, 129, 0.25);
+    }
+
+    .formula-pill {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 0.5rem 1.15rem;
+      border-radius: 10px;
+    }
+
+    .formula-op {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* Key Hierarchy (Slide 5) */
+    .keys-stack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .key-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.45rem 1.6rem;
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .key-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    /* SQL Code Block (Slide 7) */
+    .sql-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .sql-block {
+      background: var(--code-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sql-header {
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.75rem 1.2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .sql-pre {
+      padding: 1.4rem 1.55rem;
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+      flex: 1;
+    }
+
+    .kw { color: #38bdf8; font-weight: 700; }
+    .tp { color: #c084fc; font-weight: 600; }
+    .ident { color: #f8fafc; }
+    .cm { color: #64748b; font-style: italic; }
+    .op { color: #94a3b8; }
+    .hl-line {
+      display: inline-block;
+      width: 100%;
+      background: rgba(16, 185, 129, 0.13);
+      border-left: 3px solid var(--accent-emerald);
+      padding-left: 0.55rem;
+      margin-left: -0.55rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Slide 8 Summary & Closing */
+    .closing-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 22px;
+      padding: 2.3rem 2.8rem;
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
+      margin-bottom: 1.8rem;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.32rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .check-circle {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-panel {
+      position: fixed;
+      right: 2rem;
+      bottom: 4.5rem;
+      width: min(560px, 90vw);
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 1.3rem 1.55rem;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(16px);
+      z-index: 40;
+      transform: translateY(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .notes-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .notes-title {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .notes-body {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .notes-body p {
+      margin: 0;
+    }
+
+    .notes-body code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      color: #7dd3fc;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      height: 56px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9, 13, 22, 0.86);
+      border-top: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 10;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+      width: 12.5%;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .footer-info {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-width: 70px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hl-cyan { color: var(--accent-cyan); }
+    .hl-emerald { color: var(--accent-emerald); }
+    .hl-amber { color: var(--accent-amber); }
+    .hl-rose { color: var(--accent-rose); }
+    .hl-purple { color: var(--accent-purple); }
+
+    @media (max-width: 1100px) {
+      .slide { padding: 1.5rem 2rem; overflow-y: auto; }
+      .grid-3, .grid-2, .keys-stack, .sql-layout { grid-template-columns: 1fr; }
+      .card-highlight-focus { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="deck-container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Curso Técnico em Inteligência Artificial • Banco de Dados</span>
+      </div>
+      <div class="top-actions">
+        <button class="action-btn" id="notesToggleBtn" title="Atalho: Tecla N">
+          <span>🎙️ Roteiro de Fala</span>
+          <span class="kbd-badge">N</span>
+        </button>
+        <button class="action-btn" id="fullscreenBtn" title="Atalho: Tecla F">
+          <span>⛶ Tela Cheia</span>
+          <span class="kbd-badge">F</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slides Viewport -->
+    <main class="slides-viewport">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide active" data-slide="1">
+        <div class="cover-wrapper">
+          <div class="cover-tag">
+            <span>🗄️ BANCO DE DADOS RELACIONAL</span>
+          </div>
+          <h1 class="cover-title">
+            Nível de Tabela:<br />Integridade e Entidade Chave
+          </h1>
+          <p class="cover-subtitle">
+            Garantindo a <strong class="hl-cyan">identidade</strong> e a <strong class="hl-emerald">consistência</strong> dos dados no modelo relacional.
+          </p>
+          <div class="cover-meta">
+            <div class="meta-item">
+              <span>👨‍💻</span>
+              <span><strong>David Ritter Bossa</strong></span>
+            </div>
+            <div class="meta-item">
+              <span>🤖</span>
+              <span><strong>Curso Técnico em Inteligência Artificial</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OS 3 PILARES DA INTEGRIDADE -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <span class="slide-kicker">Camadas de Proteção</span>
+          <h2 class="slide-title">Os 3 Pilares da Integridade</h2>
+          <p class="slide-subtitle">Onde a integridade em nível de tabela se encaixa no modelo relacional.</p>
+        </div>
+
+        <div class="grid-3" style="align-items: stretch;">
+          <!-- Pilar 1 -->
+          <div class="card card-accent-indigo" style="opacity: 0.82;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div class="card-icon" style="margin-bottom: 0; background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.35);">📊</div>
+              <span class="badge" style="background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">Camada 1</span>
+            </div>
+            <h3 class="card-title">Nível de Coluna</h3>
+            <div style="margin-bottom: 0.75rem;">
+              <span class="badge" style="background: rgba(148, 163, 184, 0.12); color: var(--text-secondary);">Integridade de Domínio</span>
+            </div>
+            <p class="card-text">
+              Define o <strong>tipo e formato</strong> do dado dentro de cada célula.
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--text-muted);">
+              Ex: <code class="inline">idade</code> só aceita números inteiros positivos.
+            </p>
+          </div>
+
+          <!-- Pilar 2 (DESTAQUE) -->
+          <div class="card card-highlight-focus">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div class="card-icon" style="margin-bottom: 0; background: rgba(56, 189, 248, 0.22); border-color: var(--accent-cyan);">🔑</div>
+              <span class="badge badge-cyan">🎯 FOCO DA AULA</span>
+            </div>
+            <h3 class="card-title" style="color: var(--accent-cyan); font-size: 1.48rem;">Nível de Tabela</h3>
+            <div style="margin-bottom: 0.75rem;">
+              <span class="badge badge-emerald">Integridade de Entidade</span>
+            </div>
+            <p class="card-text" style="color: var(--text-primary); font-weight: 500;">
+              Garante a <strong class="hl-cyan">identidade única de cada linha</strong> dentro da própria tabela.
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.95rem; color: #bae6fd;">
+              Ex: Sem matrículas duplicadas e nenhum aluno sem matrícula.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="card card-accent-purple" style="opacity: 0.82;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div class="card-icon" style="margin-bottom: 0; background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.35);">🔗</div>
+              <span class="badge badge-purple">Camada 3</span>
+            </div>
+            <h3 class="card-title">Nível de Relacionamento</h3>
+            <div style="margin-bottom: 0.75rem;">
+              <span class="badge" style="background: rgba(148, 163, 184, 0.12); color: var(--text-secondary);">Integridade Referencial</span>
+            </div>
+            <p class="card-text">
+              Garante um <strong>vínculo válido</strong> entre tabelas diferentes (<code class="inline">FOREIGN KEY</code>).
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--text-muted);">
+              Ex: Um pedido não pode apontar para um cliente inexistente.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: O PROBLEMA NA PRÁTICA -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header" style="margin-bottom: 1.4rem;">
+          <span class="slide-kicker" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.12);">Tabela Sem Integridade</span>
+          <h2 class="slide-title">O Problema na Prática</h2>
+          <p class="slide-subtitle">O que acontece quando uma tabela não protege a identidade das suas linhas?</p>
+        </div>
+
+        <div class="broken-table-wrap">
+          <div class="broken-table-bar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-family: var(--font-mono); font-weight: 700; color: var(--text-primary);">TABLE alunos</span>
+              <span class="badge badge-rose">Sem PRIMARY KEY</span>
+            </div>
+            <div style="display: flex; gap: 0.65rem;">
+              <button class="sim-btn" id="simDeleteBtn">▶ Executar: DELETE WHERE id_aluno = 2</button>
+              <button class="sim-btn reset" id="simResetBtn" style="display: none;">↺ Restaurar</button>
+            </div>
+          </div>
+
+          <table class="demo-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">id_aluno</th>
+                <th style="width: 34%;">nome</th>
+                <th style="width: 18%;">curso</th>
+                <th style="width: 24%;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-null">
+                <td><span class="badge badge-amber" style="font-size: 1rem;">NULL</span></td>
+                <td>Ana Silva</td>
+                <td>IA</td>
+                <td><span class="badge badge-amber">⚠️ Registro "Fantasma"</span></td>
+              </tr>
+              <tr class="row-dup" data-dup="true">
+                <td><strong class="hl-rose" style="font-family: var(--font-mono); font-size: 1.3rem;">2</strong></td>
+                <td>João Souza</td>
+                <td>IA</td>
+                <td><span class="badge badge-rose">❌ ID Duplicado</span></td>
+              </tr>
+              <tr class="row-dup" data-dup="true">
+                <td><strong class="hl-rose" style="font-family: var(--font-mono); font-size: 1.3rem;">2</strong></td>
+                <td>João Souza</td>
+                <td>IA</td>
+                <td><span class="badge badge-rose">❌ ID Duplicado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sim-feedback idle" id="simFeedback">
+          <span style="font-size: 1.4rem;">💡</span>
+          <span>Clique no botão acima para simular um <code class="inline">DELETE FROM alunos WHERE id_aluno = 2;</code> nesta tabela sem integridade.</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTEGRIDADE DE ENTIDADE (A REGRA DE OURO) -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <span class="slide-kicker">A Regra de Ouro</span>
+          <h2 class="slide-title">Integridade de Entidade</h2>
+          <p class="slide-subtitle">Os dois requisitos obrigatórios de toda Chave Primária (<code class="inline">PRIMARY KEY</code>).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent-cyan" style="padding: 2rem;">
+            <div class="card-icon" style="width: 56px; height: 56px; font-size: 1.65rem;">✨</div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
+              <h3 class="card-title" style="margin: 0; font-size: 1.55rem;">1. Unicidade</h3>
+              <span class="badge badge-cyan" style="font-size: 0.95rem;">UNIQUE</span>
+            </div>
+            <p class="card-text" style="font-size: 1.18rem;">
+              Nenhuma chave primária pode se repetir em outra linha da mesma tabela.
+            </p>
+            <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.98rem;">
+              Elimina registros duplicados e ambiguidade em <code class="inline">UPDATE</code> / <code class="inline">DELETE</code>.
+            </p>
+          </div>
+
+          <div class="card card-accent-amber" style="padding: 2rem;">
+            <div class="card-icon" style="width: 56px; height: 56px; font-size: 1.65rem; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35);">🚫</div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
+              <h3 class="card-title" style="margin: 0; font-size: 1.55rem;">2. Obrigatoriedade</h3>
+              <span class="badge badge-amber" style="font-size: 0.95rem;">NOT NULL</span>
+            </div>
+            <p class="card-text" style="font-size: 1.18rem;">
+              Nenhum campo que faça parte da chave primária pode ficar vazio (nulo).
+            </p>
+            <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.98rem;">
+              Impede registros "fantasmas" sem identidade no banco de dados.
+            </p>
+          </div>
+        </div>
+
+        <div class="formula-banner">
+          <span class="formula-pill badge-cyan">UNIQUE</span>
+          <span class="formula-op">+</span>
+          <span class="formula-pill badge-amber">NOT NULL</span>
+          <span class="formula-op">→</span>
+          <span class="formula-pill badge-emerald">✅ Resultado: Todo registro é 100% identificável</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: A FAMÍLIA DAS CHAVES -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <span class="slide-kicker">Entidade Chave</span>
+          <h2 class="slide-title">A Família das Chaves</h2>
+          <p class="slide-subtitle">Os 4 papéis das chaves dentro de uma tabela relacional.</p>
+        </div>
+
+        <div class="keys-stack">
+          <div class="key-card card-accent-indigo">
+            <div class="key-num" style="background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.4);">1</div>
+            <div>
+              <h3 class="card-title">Superchave</h3>
+              <p class="card-text">Qualquer combinação de colunas que identifica a linha de forma única (mesmo com colunas extras).</p>
+              <div style="margin-top: 0.65rem;">
+                <code class="inline">{CPF}</code> <code class="inline">{CPF, Nome}</code> <code class="inline">{ID, Email}</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-card card-accent-amber">
+            <div class="key-num" style="background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);">2</div>
+            <div>
+              <h3 class="card-title">Chave Candidata</h3>
+              <p class="card-text">É a superchave <strong>mínima</strong> — sem nenhuma coluna sobrando. Qualquer uma pode identificar a linha sozinha.</p>
+              <div style="margin-top: 0.65rem;">
+                <code class="inline">ID</code> &nbsp; <code class="inline">CPF</code> &nbsp; <code class="inline">Matrícula</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-card card-accent-cyan" style="border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08);">
+            <div class="key-num" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid var(--accent-cyan);">🔑</div>
+            <div>
+              <h3 class="card-title" style="color: var(--accent-cyan);">Chave Primária (PK)</h3>
+              <p class="card-text" style="color: var(--text-primary);">A chave candidata <strong>escolhida como oficial</strong> para identificar a tabela. Existe apenas <strong>1 por tabela</strong>.</p>
+              <div style="margin-top: 0.65rem;">
+                <span class="badge badge-cyan">PRIMARY KEY (id_aluno)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-card card-accent-emerald">
+            <div class="key-num" style="background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);">4</div>
+            <div>
+              <h3 class="card-title">Chave Alternativa</h3>
+              <p class="card-text">As chaves candidatas restantes que não viraram PK — protegidas no banco com a restrição <code class="inline">UNIQUE</code>.</p>
+              <div style="margin-top: 0.65rem;">
+                <span class="badge badge-emerald">UNIQUE (cpf)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CLASSIFICAÇÕES DA CHAVE PRIMÁRIA -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <span class="slide-kicker">Decisões de Modelagem</span>
+          <h2 class="slide-title">Classificações da Chave Primária</h2>
+          <p class="slide-subtitle">Como escolher a estrutura e a origem da chave primária no projeto.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Grupo 1: Quantidade de colunas -->
+          <div class="card card-accent-cyan" style="display: flex; flex-direction: column; gap: 1.15rem;">
+            <span class="badge badge-cyan" style="align-self: flex-start;">QUANTO À QUANTIDADE DE COLUNAS</span>
+
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.25rem;">🔹 Simples</h3>
+              <p class="card-text">Formada por apenas <strong>1 coluna</strong>.</p>
+              <div style="margin-top: 0.6rem;"><code class="inline">id_aluno</code></div>
+            </div>
+
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); padding: 1.2rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.25rem;">🔸 Composta</h3>
+              <p class="card-text">Combina <strong>2 ou mais colunas</strong> para formar a unicidade.</p>
+              <div style="margin-top: 0.6rem;"><code class="inline">id_aluno</code> + <code class="inline">id_curso</code></div>
+            </div>
+          </div>
+
+          <!-- Grupo 2: Origem do valor -->
+          <div class="card card-accent-emerald" style="display: flex; flex-direction: column; gap: 1.15rem;">
+            <span class="badge badge-emerald" style="align-self: flex-start;">QUANTO À ORIGEM DO VALOR</span>
+
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 12px;">
+              <h3 class="card-title" style="font-size: 1.25rem;">🌍 Natural</h3>
+              <p class="card-text">Já existe no mundo real e carrega significado de negócio.</p>
+              <div style="margin-top: 0.6rem;"><code class="inline">CPF</code> &nbsp; <code class="inline">Placa</code> &nbsp; <code class="inline">ISBN</code></div>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.45); padding: 1.2rem; border-radius: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                <h3 class="card-title" style="font-size: 1.25rem; margin: 0; color: var(--accent-emerald);">⚙️ Artificial (Surrogate)</h3>
+                <span class="badge badge-emerald">★ Preferida no mercado</span>
+              </div>
+              <p class="card-text" style="color: var(--text-primary);">Criada pelo sistema exclusivamente para identificar a linha (nunca muda).</p>
+              <div style="margin-top: 0.6rem;"><code class="inline">AUTO_INCREMENT</code> &nbsp; <code class="inline">UUID</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: NA PRÁTICA: NÍVEL DE TABELA NO SQL -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header" style="margin-bottom: 1.4rem;">
+          <span class="slide-kicker">Implementação SQL</span>
+          <h2 class="slide-title">Na Prática: Nível de Tabela no SQL</h2>
+          <p class="slide-subtitle">Quando a regra envolve mais de uma coluna, declaramos a <code class="inline">CONSTRAINT</code> no final da tabela.</p>
+        </div>
+
+        <div class="sql-layout">
+          <!-- Bloco SQL -->
+          <div class="sql-block">
+            <div class="sql-header">
+              <div class="window-dots">
+                <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+              </div>
+              <span class="badge badge-cyan">matriculas.sql</span>
+            </div>
+            <div class="sql-pre"><span class="kw">CREATE TABLE</span> <span class="ident">matriculas</span> (
+    <span class="ident">id_aluno</span> <span class="tp">INT</span> <span class="kw">NOT NULL</span>,
+    <span class="ident">id_curso</span> <span class="tp">INT</span> <span class="kw">NOT NULL</span>,
+    <span class="ident">data_inicio</span> <span class="tp">DATE</span> <span class="kw">NOT NULL</span>,
+    <span class="ident">data_termino</span> <span class="tp">DATE</span>,
+
+    <span class="cm">-- Restrições em Nível de Tabela:</span>
+<span class="hl-line">    <span class="kw">CONSTRAINT</span> <span class="ident">pk_matriculas</span> <span class="kw">PRIMARY KEY</span> (<span class="ident">id_aluno</span>, <span class="ident">id_curso</span>),</span>
+<span class="hl-line">    <span class="kw">CONSTRAINT</span> <span class="ident">chk_datas</span> <span class="kw">CHECK</span> (<span class="ident">data_termino</span> <span class="op">&gt;=</span> <span class="ident">data_inicio</span>)</span>
+);</div>
+          </div>
+
+          <!-- Callouts explicativos -->
+          <div style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
+            <div class="card card-accent-indigo" style="padding: 1.2rem 1.35rem;">
+              <span class="badge" style="background: rgba(129, 140, 248, 0.15); color: #a5b4fc; margin-bottom: 0.5rem;">Nível de Coluna</span>
+              <p class="card-text" style="font-size: 0.98rem;">
+                Declarada na mesma linha (<code class="inline">NOT NULL</code>). Valida apenas aquela coluna isolada.
+              </p>
+            </div>
+
+            <div class="card card-accent-cyan" style="padding: 1.2rem 1.35rem;">
+              <span class="badge badge-cyan" style="margin-bottom: 0.5rem;">pk_matriculas (Composta)</span>
+              <p class="card-text" style="font-size: 0.98rem;">
+                Impede que o mesmo aluno se matricule <strong>duas vezes no mesmo curso</strong>.
+              </p>
+            </div>
+
+            <div class="card card-accent-emerald" style="padding: 1.2rem 1.35rem;">
+              <span class="badge badge-emerald" style="margin-bottom: 0.5rem;">chk_datas (Validação Cruzada)</span>
+              <p class="card-text" style="font-size: 0.98rem;">
+                Compara <strong>duas colunas da mesma linha</strong>: término nunca menor que o início.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ENCERRAMENTO -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header" style="margin-bottom: 1.5rem;">
+          <span class="slide-kicker" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.1);">Resumo &amp; Fechamento</span>
+          <h2 class="slide-title">Encerramento</h2>
+        </div>
+
+        <div class="closing-card">
+          <ul class="summary-list">
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Integridade de Entidade = <strong class="hl-cyan">Chave Primária</strong> (<code class="inline">UNIQUE</code> + <code class="inline">NOT NULL</code>).</span>
+            </li>
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Previne <strong>duplicidade</strong>, registros "fantasmas" e perda de controle dos dados.</span>
+            </li>
+            <li>
+              <span class="check-circle">✓</span>
+              <span>O próprio banco de dados (<strong class="hl-emerald">SGBD</strong>) garante e blinda a regra automaticamente.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div style="text-align: center;">
+          <h2 style="font-size: 2.35rem; font-weight: 800; color: var(--accent-emerald); margin-bottom: 0.45rem;">
+            Obrigado! Dúvidas?
+          </h2>
+          <p style="font-size: 1.15rem; color: var(--text-secondary);">
+            David Ritter Bossa • Curso Técnico em Inteligência Artificial
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Presenter Notes Drawer -->
+    <aside class="notes-panel" id="notesPanel" aria-live="polite">
+      <div class="notes-header">
+        <div class="notes-title">
+          <span>🎙️ O que falar</span>
+          <span id="notesSlideLabel">(Slide 1/8)</span>
+        </div>
+        <span class="badge badge-cyan" style="font-size: 0.72rem;">Tecla N</span>
+      </div>
+      <div class="notes-body" id="notesContent"></div>
+    </aside>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="footer-info">
+        <span><strong>David Ritter Bossa</strong></span>
+        <span>•</span>
+        <span>Nível de Tabela: Integridade e Entidade Chave</span>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="Slide Anterior (Seta Esquerda)">←</button>
+        <div class="slide-counter" id="slideCounter">1 / 8</div>
+        <button class="nav-btn" id="nextBtn" title="Próximo Slide (Seta Direita)">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const presenterNotes = {
+      1: `<p>“Olá, pessoal. Hoje vamos falar sobre um dos pilares que impedem um banco de dados de virar uma bagunça: a <strong>integridade em nível de tabela</strong>, também conhecida como <strong>Integridade de Entidade</strong>, e o papel fundamental das chaves.”</p>`,
+      2: `<p>“Em bancos relacionais, a proteção dos dados acontece em três camadas. A primeira é a coluna, que garante que uma idade seja um número. A terceira é o relacionamento, que conecta tabelas diferentes. O nosso foco hoje está bem no meio: o <strong>nível de tabela</strong>, que garante que cada linha dentro da própria tabela seja única e confiável.”</p>`,
+      3: `<p>“Imaginem essa tabela no sistema da escola. A Ana não tem ID, e existem dois registros idênticos com o ID 2. Se eu precisar atualizar a nota do João ou excluir um cadastro duplicado rodando um <code>DELETE WHERE id = 2</code>, o banco apaga os dois. Sem integridade de entidade, o sistema perde o controle sobre quem é quem.”</p>`,
+      4: `<p>“Para resolver aquele problema, o modelo relacional cria a <strong>Regra da Integridade de Entidade</strong>. Ela exige duas coisas da Chave Primária: ela precisa ser <strong>única</strong>, para não haver duplicatas, e <strong>não pode ser nula</strong>, porque um registro sem identidade é um registro fantasma. Se alguém tentar quebrar isso, o próprio banco de dados bloqueia a operação.”</p>`,
+      5: `<p>“Dentro de uma tabela, nem toda chave tem o mesmo papel. Pensem num cadastro de alunos: tanto o CPF quanto a matrícula identificam o aluno sozinhos — elas são <strong>chaves candidatas</strong>. A que nós escolhemos para ser o identificador oficial vira a <strong>Chave Primária</strong>. As outras que sobraram viram <strong>chaves alternativas</strong>, e a gente coloca uma trava <code>UNIQUE</code> nelas para ninguém cadastrar dois CPFs iguais.”</p>`,
+      6: `<p>“Na hora de modelar, escolhemos o formato da chave. Ela pode ser <strong>simples</strong>, usando uma coluna só, ou <strong>composta</strong>, juntando duas colunas — muito comum em tabelas de matrícula, para impedir que o mesmo aluno se matricule duas vezes no mesmo curso. Além disso, no mercado de trabalho, preferimos <strong>chaves artificiais</strong>, como um ID numérico ou UUID, em vez de chaves naturais como CPF, porque regras do mundo real mudam, mas o ID interno nunca precisa mudar.”</p>`,
+      7: `<p>“No SQL, a diferença prática está aqui embaixo. Quando a regra envolve apenas uma coluna, escrevemos na mesma linha dela. Mas quando precisamos de uma chave composta ou de uma regra que compara duas colunas da mesma tabela — como garantir que a data de término não seja menor que a de início — somos obrigados a declarar a <code>CONSTRAINT</code> no <strong>nível de tabela</strong>, lá no final do comando.”</p>`,
+      8: `<p>“Resumindo: a integridade em nível de tabela é o que garante que cada linha represente um dado real e único. Quando definimos bem nossas chaves primárias, alternativas e constraints no banco, tiramos esse peso do código da aplicação e deixamos o próprio <strong>SGBD</strong> blindar os nossos dados. Muito obrigado, e fico aberto para dúvidas.”</p>`
+    };
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+    let notesOpen = false;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesToggleBtn = document.getElementById('notesToggleBtn');
+    const notesContent = document.getElementById('notesContent');
+    const notesSlideLabel = document.getElementById('notesSlideLabel');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    function updateDeck() {
+      slides.forEach((slide, idx) => {
+        const slideNum = idx + 1;
+        slide.classList.remove('active', 'prev');
+        if (slideNum === currentSlide) {
+          slide.classList.add('active');
+        } else if (slideNum < currentSlide) {
+          slide.classList.add('prev');
+        }
+      });
+
+      slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+      progressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+
+      notesSlideLabel.textContent = `(Slide ${currentSlide}/${totalSlides})`;
+      notesContent.innerHTML = presenterNotes[currentSlide] || '';
+    }
+
+    function goToSlide(target) {
+      if (target < 1 || target > totalSlides) return;
+      currentSlide = target;
+      updateDeck();
+    }
+
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      notesPanel.classList.toggle('open', notesOpen);
+      notesToggleBtn.classList.toggle('active', notesOpen);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Slide 3 Interactive DELETE simulation
+    const simDeleteBtn = document.getElementById('simDeleteBtn');
+    const simResetBtn = document.getElementById('simResetBtn');
+    const simFeedback = document.getElementById('simFeedback');
+    const dupRows = Array.from(document.querySelectorAll('tr[data-dup="true"]'));
+
+    simDeleteBtn.addEventListener('click', () => {
+      dupRows.forEach(r => r.classList.add('row-deleted'));
+      simDeleteBtn.style.display = 'none';
+      simResetBtn.style.display = 'inline-flex';
+      simFeedback.className = 'sim-feedback danger';
+      simFeedback.innerHTML = `<span style="font-size: 1.4rem;">🚨</span>
+        <span><strong>2 linhas afetadas!</strong> O banco apagou <strong>ambos</strong> os registros com <code class="inline">id_aluno = 2</code> porque não consegue diferenciar um do outro. E a Ana (<code>NULL</code>) não pode nem ser localizada por ID!</span>`;
+    });
+
+    simResetBtn.addEventListener('click', () => {
+      dupRows.forEach(r => r.classList.remove('row-deleted'));
+      simResetBtn.style.display = 'none';
+      simDeleteBtn.style.display = 'inline-flex';
+      simFeedback.className = 'sim-feedback idle';
+      simFeedback.innerHTML = `<span style="font-size: 1.4rem;">💡</span>
+        <span>Clique no botão acima para simular um <code class="inline">DELETE FROM alunos WHERE id_aluno = 2;</code> nesta tabela sem integridade.</span>`;
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    notesToggleBtn.addEventListener('click', toggleNotes);
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        toggleNotes();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    updateDeck();
+  </script>
+</body>
+</html>
